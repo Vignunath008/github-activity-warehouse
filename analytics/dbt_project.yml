@@ -1,0 +1,11 @@
+name: github_activity_warehouse
+version: "1.0.0"
+config-version: 2
+profile: github_activity_warehouse
+model-paths: ["models"]
+models:
+  github_activity_warehouse:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

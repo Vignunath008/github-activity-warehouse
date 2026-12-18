@@ -1,0 +1,34 @@
+version: 2
+models:
+  - name: stg_github_events
+    columns:
+      - name: event_id
+        tests: [unique, not_null]
+      - name: repo_name
+        tests: [not_null]
+      - name: actor_login
+        tests: [not_null]
+  - name: dim_repos
+    columns:
+      - name: repo_name
+        tests: [unique, not_null]
+  - name: dim_actors
+    columns:
+      - name: actor_login
+        tests: [unique, not_null]
+  - name: fct_events
+    columns:
+      - name: event_id
+        tests: [unique, not_null]
+      - name: repo_name
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_repos')
+                field: repo_name
+      - name: actor_login
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_actors')
+                field: actor_login
