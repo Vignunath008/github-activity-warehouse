@@ -2,3 +2,6 @@
 .venv/
 data/
 *.duckdb
+.DS_Store
+analytics/target/
+analytics/logs/
