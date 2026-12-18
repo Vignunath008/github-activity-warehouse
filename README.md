@@ -4,8 +4,6 @@ An end-to-end data engineering pipeline that incrementally ingests GitHub reposi
 
 **Flow:** Ingest → Load → Stage → Mart → Snapshot → Test → Orchestrate → Visualise
 
-**Try it in your browser:** [Warehouse Line](https://warehouse-line.vercel.app), a playable guide to this pipeline. Run each step or a whole Airflow day, watch events fly into DuckDB, see the SCD Type 2 history and the 12 tests change, and complete missions and challenges. Source in [`warehouse-line/`](warehouse-line/).
-
 ```
 GitHub REST API
       │  ETag conditional requests + last-event-id checkpoint (incremental)
@@ -198,7 +196,6 @@ github-activity-warehouse/
 │   └── snapshots/
 │       └── repos_snapshot.sql
 ├── images/                   # screenshots / proof from the real run
-├── warehouse-line/           # playable guide, live at https://warehouse-line.vercel.app
 ├── data/                     # warehouse.duckdb + state.json (git-ignored)
 ├── .env                      # GITHUB_TOKEN (git-ignored, never committed)
 └── .gitignore
