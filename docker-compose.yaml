@@ -1,0 +1,25 @@
+# GitHub Activity Warehouse — Airflow (standalone, local learning setup)
+# One container: webserver + scheduler + triggerer + SQLite metadata DB.
+# Not for production; perfect for a laptop portfolio project.
+
+services:
+  airflow:
+    image: apache/airflow:2.10.5
+    container_name: github-warehouse-airflow
+    command: standalone
+    ports:
+      - "8080:8080"
+    environment:
+      # Installed into the container on startup (takes a few minutes first time).
+      _PIP_ADDITIONAL_REQUIREMENTS: "duckdb dbt-duckdb requests python-dotenv"
+      # Read from your local .env by Docker Compose interpolation.
+      # The token itself is never written into this file or the image.
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      # Keep example DAGs out of the UI.
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    volumes:
+      # Your whole repo, so ingest_events.py, analytics/ and data/ are shared.
+      # data/warehouse.duckdb written by the container is the same file on your Mac.
+      - .:/opt/airflow/project
+      # Airflow looks for DAGs here.
+      - ./dags:/opt/airflow/dags
