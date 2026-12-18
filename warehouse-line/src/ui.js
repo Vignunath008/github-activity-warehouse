@@ -1,6 +1,6 @@
 /* ================= scene ================= */
 const NS='http://www.w3.org/2000/svg';
-const TCOL={PullRequestReviewEvent:'#39d353',PullRequestReviewCommentEvent:'#26a641',IssueCommentEvent:'#58a6ff',PullRequestEvent:'#bc8cff',PushEvent:'#e3b341',ForkEvent:'#ff7b72',WatchEvent:'#f0f6fc',IssuesEvent:'#79c0ff',bad:'#ff6b4a'};
+const TCOL={PullRequestReviewEvent:'var(--c1)',PullRequestReviewCommentEvent:'var(--c3)',IssueCommentEvent:'var(--c2)',PullRequestEvent:'var(--c7)',PushEvent:'var(--c4)',ForkEvent:'var(--c5)',WatchEvent:'var(--c8)',IssuesEvent:'var(--c6)',bad:'var(--bad)'};
 const MACH=[ // id, station index, x, y, w, h
  ['gh',0,40,150,230,190],['ing',0,320,360,200,150],['tank',1,570,330,180,260],['fac',2,815,380,200,170],
  ['fct',3,1060,290,170,84],['drp',3,1060,430,170,84],['dac',3,1060,570,170,84],['vault',4,1290,150,250,250],['tests',5,1290,450,250,170],['dash',7,1290,640,250,110],['air',6,560,30,640,120]];
@@ -14,31 +14,29 @@ const PATHS={
 };
 function buildScene(){
  const sv=$('#scene');
- const grid=[];for(let c=0;c<50;c++)for(let r=0;r<2;r++){const v=Math.abs((Math.sin(c*12.9898+r*78.233)*43758.5453)%1);grid.push(`<rect x="${8+c*25}" y="${712+r*22}" width="18" height="16" rx="3" fill="${v>.85?'#26a641':v>.65?'#006d32':v>.4?'#0e4429':'#0b1d13'}"/>`)}
  const mach=(id,inner)=>{const m=M[id];return`<g class="stn" data-m="${id}" tabindex="0" role="button" aria-label="${esc(ST[m.i].n)}: ${esc(id)}"><rect class="hit" x="${m.x-6}" y="${m.y-6}" width="${m.w+12}" height="${m.h+12}"/>${inner}</g>`};
  const box=(id,r=16)=>{const m=M[id];return`<rect class="frame" x="${m.x}" y="${m.y}" width="${m.w}" height="${m.h}" rx="${r}"/>`};
  sv.innerHTML=`<defs>
   <clipPath id="tankclip"><rect x="590" y="370" width="140" height="190" rx="6"/></clipPath>
-  <linearGradient id="liq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#39d353"/><stop offset="1" stop-color="#0e4429"/></linearGradient>
-  <linearGradient id="cloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b3a28"/><stop offset="1" stop-color="#0f2318"/></linearGradient></defs>
- ${grid.join('')}
+  <linearGradient id="liq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--g4)"/><stop offset="1" stop-color="var(--g1)"/></linearGradient>
+  <linearGradient id="cloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--panel2)"/><stop offset="1" stop-color="var(--panel)"/></linearGradient></defs>
  ${Object.values(PATHS).slice(0,2).concat([PATHS.tank_fac,PATHS.fac_fct,PATHS.fac_drp,PATHS.fac_dac,PATHS.drp_vault,PATHS.fct_dash]).map(d=>`<path class="pipe" d="${d}"/><path class="pipe2" d="${d}"/>`).join('')}
  <g id="beams"></g>
  ${mach('gh',`<path d="M70 300 C 30 300, 30 240, 75 238 C 72 195, 130 180, 150 210 C 170 160, 250 170, 245 225 C 285 228, 285 300, 245 300 Z" fill="url(#cloud)" class="frame"/><text class="lbl" x="155" y="258" text-anchor="middle">GitHub API</text><text class="sub" x="155" y="280" text-anchor="middle" id="ghsub">apache/spark · 300 events</text><g id="ghgrid"></g><text class="sub mono" x="155" y="342" text-anchor="middle" id="ghetag" font-family="JetBrains Mono">ETag —</text>`)}
  ${mach('ing',`${box('ing')}<text class="lbl" x="420" y="392" text-anchor="middle">ingest_events.py</text><text class="sub" x="420" y="412" text-anchor="middle">ETag + checkpoint</text>
-   <g id="shield" transform="translate(342 430)"><path d="M0 0 L22 -8 L44 0 L44 22 C44 40, 22 50, 22 50 C22 50, 0 40, 0 22 Z" fill="#132c1f" stroke="#2d5a3f" stroke-width="2"/><text x="22" y="25" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b9d4c2">ETag</text></g>
-   <rect x="400" y="432" width="104" height="54" rx="10" fill="#0a1b12" stroke="#1f3d2b"/><text x="452" y="452" text-anchor="middle" class="sub" font-family="JetBrains Mono" font-size="11">last_event_id</text><text x="452" y="474" text-anchor="middle" font-family="JetBrains Mono" font-size="12.5" font-weight="700" fill="#e8f6ec" id="ckpt">none</text>`)}
- ${mach('tank',`<rect class="frame" x="570" y="330" width="180" height="260" rx="22"/><ellipse cx="660" cy="368" rx="70" ry="12" fill="#0a1b12" stroke="#2d5a3f"/><g clip-path="url(#tankclip)"><rect id="liquid" x="590" y="560" width="140" height="0" fill="url(#liq)" opacity=".9"/></g><rect x="590" y="370" width="140" height="190" rx="6" fill="none" stroke="#2d5a3f"/>
-   <rect id="pkgate" x="618" y="338" width="84" height="18" rx="5" fill="#132c1f" stroke="#2d5a3f"/><text x="660" y="351" text-anchor="middle" font-size="11" font-weight="800" fill="#b9d4c2" font-family="JetBrains Mono">PK event_id</text>
+   <g id="shield" transform="translate(342 430)"><path d="M0 0 L22 -8 L44 0 L44 22 C44 40, 22 50, 22 50 C22 50, 0 40, 0 22 Z" fill="var(--panel2)" stroke="var(--edge2)" stroke-width="2"/><text x="22" y="25" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--ink2)">ETag</text></g>
+   <rect x="400" y="432" width="104" height="54" rx="10" fill="var(--sunk)" stroke="var(--edge)"/><text x="452" y="452" text-anchor="middle" class="sub" font-family="JetBrains Mono" font-size="11">last_event_id</text><text x="452" y="474" text-anchor="middle" font-family="JetBrains Mono" font-size="12.5" font-weight="700" fill="var(--ink)" id="ckpt">none</text>`)}
+ ${mach('tank',`<rect class="frame" x="570" y="330" width="180" height="260" rx="22"/><ellipse cx="660" cy="368" rx="70" ry="12" fill="var(--sunk)" stroke="var(--edge2)"/><g clip-path="url(#tankclip)"><rect id="liquid" x="590" y="560" width="140" height="0" fill="url(#liq)" opacity=".9"/></g><rect x="590" y="370" width="140" height="190" rx="6" fill="none" stroke="var(--edge2)"/>
+   <rect id="pkgate" x="618" y="338" width="84" height="18" rx="5" fill="var(--panel2)" stroke="var(--edge2)"/><text x="660" y="351" text-anchor="middle" font-size="11" font-weight="800" fill="var(--ink2)" font-family="JetBrains Mono">PK event_id</text>
    <text class="num" x="660" y="470" text-anchor="middle" id="rawn">0</text><text class="lbl" x="660" y="610" text-anchor="middle">DuckDB</text><text class="sub" x="660" y="630" text-anchor="middle">raw_github_events</text>`)}
- ${mach('fac',`<path class="frame" d="M815 550 V420 L855 395 V420 L895 395 V420 L935 395 V420 L975 395 V420 L1015 395 V550 Z"/><text class="lbl" x="915" y="448" text-anchor="middle">dbt run</text><text class="sub" x="915" y="468" text-anchor="middle">stg_github_events (view)</text><g id="factory"><line class="belt" x1="835" y1="520" x2="995" y2="520" stroke="#39d353" stroke-width="6" stroke-linecap="round"/><line x1="835" y1="532" x2="995" y2="532" stroke="#2d5a3f" stroke-width="2"/></g>`)}
- ${['fct','drp','dac'].map((id,k)=>mach(id,`${box(id,12)}<text class="lbl" x="${M[id].x+14}" y="${M[id].y+32}" font-size="15">${['fct_events','dim_repos','dim_actors'][k]}</text><text class="sub" x="${M[id].x+14}" y="${M[id].y+54}">table · rows</text><text font-family="JetBrains Mono" font-weight="800" font-size="24" fill="#39d353" x="${M[id].x+M[id].w-14}" y="${M[id].y+58}" text-anchor="end" id="${id}n">–</text>`)).join('')}
+ ${mach('fac',`<path class="frame" d="M815 550 V420 L855 395 V420 L895 395 V420 L935 395 V420 L975 395 V420 L1015 395 V550 Z"/><text class="lbl" x="915" y="448" text-anchor="middle">dbt run</text><text class="sub" x="915" y="468" text-anchor="middle">stg_github_events (view)</text><g id="factory"><line class="belt" x1="835" y1="520" x2="995" y2="520" stroke="var(--g4)" stroke-width="6" stroke-linecap="round"/><line x1="835" y1="532" x2="995" y2="532" stroke="var(--edge2)" stroke-width="2"/></g>`)}
+ ${['fct','drp','dac'].map((id,k)=>mach(id,`${box(id,12)}<text class="lbl" x="${M[id].x+14}" y="${M[id].y+32}" font-size="15">${['fct_events','dim_repos','dim_actors'][k]}</text><text class="sub" x="${M[id].x+14}" y="${M[id].y+54}">table · rows</text><text font-family="JetBrains Mono" font-weight="800" font-size="24" fill="var(--g4)" x="${M[id].x+M[id].w-14}" y="${M[id].y+58}" text-anchor="end" id="${id}n">–</text>`)).join('')}
  ${mach('vault',`${box('vault',18)}<text class="lbl" x="1310" y="182">Snapshot vault</text><text class="sub" x="1310" y="202">repos_snapshot · SCD Type 2</text><g id="cards"></g>`)}
- ${mach('tests',`${box('tests',18)}<text class="lbl" x="1310" y="482">dbt test</text><text class="sub" x="1530" y="482" text-anchor="end" id="testsum">not run</text>${Array.from({length:12},(_,i)=>`<circle id="b${i}" cx="${1325+(i%6)*38}" cy="${525+Math.floor(i/6)*48}" r="14" fill="#0b1d13" stroke="#2d5a3f" stroke-width="2"/>`).join('')}`)}
+ ${mach('tests',`${box('tests',18)}<text class="lbl" x="1310" y="482">dbt test</text><text class="sub" x="1530" y="482" text-anchor="end" id="testsum">not run</text>${Array.from({length:12},(_,i)=>`<circle id="b${i}" cx="${1325+(i%6)*38}" cy="${525+Math.floor(i/6)*48}" r="14" fill="var(--sunk)" stroke="var(--edge2)" stroke-width="2"/>`).join('')}`)}
  ${mach('dash',`${box('dash',18)}<text class="lbl" x="1310" y="670" font-size="15">dashboard.html</text><g id="dashk"></g><g id="dashb"></g>`)}
- ${mach('air',`<rect class="frame" x="560" y="30" width="640" height="120" rx="22"/><circle cx="625" cy="90" r="40" fill="#0a1b12" stroke="#2d5a3f" stroke-width="3"/>${Array.from({length:12},(_,i)=>`<line x1="625" y1="56" x2="625" y2="62" stroke="#4d6b58" stroke-width="2" transform="rotate(${i*30} 625 90)"/>`).join('')}<line id="hand" x1="625" y1="90" x2="625" y2="62" stroke="#ff6b4a" stroke-width="4" stroke-linecap="round"/><circle cx="625" cy="90" r="5" fill="#ff6b4a"/>
+ ${mach('air',`<rect class="frame" x="560" y="30" width="640" height="120" rx="22"/><circle cx="625" cy="90" r="40" fill="var(--sunk)" stroke="var(--edge2)" stroke-width="3"/>${Array.from({length:12},(_,i)=>`<line x1="625" y1="56" x2="625" y2="62" stroke="var(--mute)" stroke-width="2" transform="rotate(${i*30} 625 90)"/>`).join('')}<line id="hand" x1="625" y1="90" x2="625" y2="62" stroke="var(--acc)" stroke-width="4" stroke-linecap="round"/><circle cx="625" cy="90" r="5" fill="var(--acc)"/>
    <text class="lbl" x="685" y="66">Airflow DAG</text><text class="sub" x="685" y="86">github_activity_warehouse · @daily · retries 1</text>
-   ${['ingest_events','dbt_run','dbt_snapshot','dbt_test'].map((t,i)=>`<g transform="translate(${685+i*128} 102)"><rect id="pill${i}" width="118" height="30" rx="15" fill="#0a1b12" stroke="#2d5a3f" stroke-width="2"/><text x="59" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#b9d4c2" font-family="JetBrains Mono" id="pillt${i}">${t}</text></g>`).join('')}`)}
+   ${['ingest_events','dbt_run','dbt_snapshot','dbt_test'].map((t,i)=>`<g transform="translate(${685+i*128} 102)"><rect id="pill${i}" width="118" height="30" rx="15" fill="var(--sunk)" stroke="var(--edge2)" stroke-width="2"/><text x="59" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink2)" font-family="JetBrains Mono" id="pillt${i}">${t}</text></g>`).join('')}`)}
  ${Object.entries(PATHS).map(([k,d])=>`<path id="p_${k}" d="${d}" fill="none" stroke="none"/>`).join('')}
  <g id="tiles"></g><g id="floats"></g>`;
  sv.querySelectorAll('.stn').forEach(g=>{const go=()=>{selStation(M[g.dataset.m].i,g.dataset.m);setTab('learn');const r=$('#insp').getBoundingClientRect();if(r.top>innerHeight-120)$('#insp').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})};g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
@@ -46,10 +44,10 @@ function buildScene(){
 /* flights */
 const flights=[];let rafOn=false;
 const ease=t=>t<.5?2*t*t:1-((-2*t+2)**2)/2;
-function fly(path,{color='#39d353',delay=0,dur=900,w=16,h=16,onEnd}={}){
+function fly(path,{color='var(--g4)',delay=0,dur=900,w=16,h=16,onEnd}={}){
  if(RM){onEnd&&onEnd();return}
  const p=$('#p_'+path),el=document.createElementNS(NS,'rect');
- el.setAttribute('width',w);el.setAttribute('height',h);el.setAttribute('rx',3.5);el.setAttribute('x',-w/2);el.setAttribute('y',-h/2);el.setAttribute('fill',color);el.setAttribute('stroke','#04130a');el.setAttribute('stroke-width','1.5');el.style.opacity=0;
+ el.setAttribute('width',w);el.setAttribute('height',h);el.setAttribute('rx',3.5);el.setAttribute('x',-w/2);el.setAttribute('y',-h/2);el.setAttribute('fill',color);el.setAttribute('stroke','var(--panel)');el.setAttribute('stroke-width','1.5');el.style.opacity=0;
  $('#tiles').appendChild(el);flights.push({el,p,len:p.getTotalLength(),t0:performance.now()+delay,dur,onEnd});
  if(!rafOn){rafOn=true;requestAnimationFrame(loop)}
 }
@@ -59,7 +57,7 @@ function loop(now){
   const pt=f.p.getPointAtLength(ease(t)*f.len);f.el.style.opacity=1;f.el.setAttribute('transform',`translate(${pt.x} ${pt.y})`)}
  if(flights.length)requestAnimationFrame(loop);else rafOn=false;
 }
-function floatText(x,y,text,color='#39d353'){
+function floatText(x,y,text,color='var(--g4)'){
  const t=document.createElementNS(NS,'text');t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('text-anchor','middle');t.setAttribute('class','floaty');t.setAttribute('fill',color);t.textContent=text;$('#floats').appendChild(t);
  if(RM){setTimeout(()=>t.remove(),1600);return}
  const t0=performance.now();const step=now=>{const k=(now-t0)/1400;if(k>=1){t.remove();return}t.setAttribute('y',y-k*46);t.style.opacity=1-k*k;requestAnimationFrame(step)};requestAnimationFrame(step);
@@ -73,48 +71,48 @@ function level(){const h=Math.min(190,shownRaw/330*190);$('#liquid').setAttribut
 /* animations for each operation */
 async function animate(op,ok){
  if(op==='ingest'){const L=S.last;
-  if(L.hit304){fly('req',{color:'#7fa08b',w:20,h:12,dur:700});await sleep(700);flash('shield','#39d353');floatText(155,150,'304 Not Modified','#39d353');fly('back',{color:'#7fa08b',w:20,h:12,dur:700});await sleep(750);return}
+  if(L.hit304){fly('req',{color:'var(--mute)',w:20,h:12,dur:700});await sleep(700);flash('shield','var(--g4)');floatText(155,150,'304 Not Modified','var(--g4)');fly('back',{color:'var(--mute)',w:20,h:12,dur:700});await sleep(750);return}
   const n=Math.min(L.fetched,34),inV=L.fetched?Math.max(L.inserted?1:0,Math.round(L.inserted/L.fetched*n)):0,before=S.raw.size-L.inserted;let got=0;S.animTank=true;shownRaw=before;$('#rawn').textContent=before;level();
-  if(!n){floatText(420,350,'0 new events','#7fa08b');await sleep(600);return}
-  if(L.lost)floatText(420,350,'no checkpoint: fetch all 300','#e3b341');
-  for(let i=0;i<n;i++){const c=TCOL[L.types[i%L.types.length]]||'#39d353';
-   fly('gh_ing',{color:c,delay:i*45,dur:650,onEnd:()=>fly('ing_tank',{color:c,dur:520,onEnd:()=>{if(i<inV){got++;countTo(before+Math.round(L.inserted*got/inV))}else{fly('bounce',{color:c,dur:420});if(i%6===0)floatText(700,318,'IGNORED','#e3b341');flash('pkgate','#e3b341',300)}}})})}
-  await sleep(n*45+1250);S.animTank=false;countTo(S.raw.size);if(L.inserted)floatText(660,420,'+'+L.inserted,'#39d353');return}
- if(op==='run'){if(!ok){floatText(915,380,'no raw table yet','#ff7b72');await sleep(700);return}
-  $('#factory').classList.add('run');for(let i=0;i<10;i++)fly('tank_fac',{color:'#39d353',delay:i*60,dur:500});
-  await sleep(1000);['fct','drp','dac'].forEach((id,k)=>{for(let i=0;i<4;i++)fly('fac_'+id,{color:['#39d353','#58a6ff','#bc8cff'][k],delay:i*70,dur:550})});
-  await sleep(900);$('#factory').classList.remove('run');paint();['fct','drp','dac'].forEach(id=>flash(id,'#39d353'));return}
- if(op==='snap'){if(!ok){floatText(1415,140,'run dbt run first','#ff7b72');await sleep(700);return}
-  fly('drp_vault',{color:'#bc8cff',dur:800,w:22,h:14});await sleep(820);paint();flash('vault','#bc8cff');const c=S.snap.filter(r=>r.to==null&&r.from===S.clock).length;floatText(1415,140,c&&S.snap.length>1?'old row closed · new current row':c?'first version':'no change','#bc8cff');await sleep(500);return}
- if(op==='test'){if(!S.tests){floatText(1415,440,'run dbt run first','#ff7b72');await sleep(700);return}
-  for(let i=0;i<12;i++){$('#b'+i).setAttribute('fill','#0b1d13')}
-  for(let i=0;i<12;i++){await sleep(70);$('#b'+i).setAttribute('fill',S.tests[i]?'#39d353':'#ff7b72')}
-  paint();floatText(1415,440,ok?'PASS=12':'FAIL: '+S.tests.filter(x=>!x).length+' tests','#'+(ok?'39d353':'ff7b72'));await sleep(400);return}
+  if(!n){floatText(420,350,'0 new events','var(--mute)');await sleep(600);return}
+  if(L.lost)floatText(420,350,'no checkpoint: fetch all 300','var(--warn)');
+  for(let i=0;i<n;i++){const c=TCOL[L.types[i%L.types.length]]||'var(--g4)';
+   fly('gh_ing',{color:c,delay:i*45,dur:650,onEnd:()=>fly('ing_tank',{color:c,dur:520,onEnd:()=>{if(i<inV){got++;countTo(before+Math.round(L.inserted*got/inV))}else{fly('bounce',{color:c,dur:420});if(i%6===0)floatText(700,318,'IGNORED','var(--warn)');flash('pkgate','var(--warn)',300)}}})})}
+  await sleep(n*45+1250);S.animTank=false;countTo(S.raw.size);if(L.inserted)floatText(660,420,'+'+L.inserted,'var(--g4)');return}
+ if(op==='run'){if(!ok){floatText(915,380,'no raw table yet','var(--bad)');await sleep(700);return}
+  $('#factory').classList.add('run');for(let i=0;i<10;i++)fly('tank_fac',{color:'var(--g4)',delay:i*60,dur:500});
+  await sleep(1000);['fct','drp','dac'].forEach((id,k)=>{for(let i=0;i<4;i++)fly('fac_'+id,{color:['var(--g4)','var(--c3)','var(--plum)'][k],delay:i*70,dur:550})});
+  await sleep(900);$('#factory').classList.remove('run');paint();['fct','drp','dac'].forEach(id=>flash(id,'var(--g4)'));return}
+ if(op==='snap'){if(!ok){floatText(1415,140,'run dbt run first','var(--bad)');await sleep(700);return}
+  fly('drp_vault',{color:'var(--plum)',dur:800,w:22,h:14});await sleep(820);paint();flash('vault','var(--plum)');const c=S.snap.filter(r=>r.to==null&&r.from===S.clock).length;floatText(1415,140,c&&S.snap.length>1?'old row closed · new current row':c?'first version':'no change','var(--plum)');await sleep(500);return}
+ if(op==='test'){if(!S.tests){floatText(1415,440,'run dbt run first','var(--bad)');await sleep(700);return}
+  for(let i=0;i<12;i++){$('#b'+i).setAttribute('fill','var(--sunk)')}
+  for(let i=0;i<12;i++){await sleep(70);$('#b'+i).setAttribute('fill',S.tests[i]?'var(--good)':'var(--bad)')}
+  paint();floatText(1415,440,ok?'PASS=12':'FAIL: '+S.tests.filter(x=>!x).length+' tests',ok?'var(--good)':'var(--bad)');await sleep(400);return}
 }
 /* static paint of the live state */
 function paint(){
  if(!S)return;const feed=[...S.feed].reverse().slice(0,40);
- $('#ghgrid').innerHTML=feed.map((e,i)=>`<rect x="${74+(i%20)*8.2}" y="${308+Math.floor(i/20)*9}" width="6.5" height="6.5" rx="1.5" fill="${e.actor==null?'#ff6b4a':S.raw.has(e.id)?'#39d353':'#2d5a3f'}"/>`).join('');
+ $('#ghgrid').innerHTML=feed.map((e,i)=>`<rect x="${74+(i%20)*8.2}" y="${308+Math.floor(i/20)*9}" width="6.5" height="6.5" rx="1.5" fill="${e.actor==null?'var(--acc)':S.raw.has(e.id)?'var(--g4)':'var(--edge2)'}"/>`).join('');
  $('#ghsub').textContent=`apache/spark · ${S.feed.length} events`;
  const st=S.state['apache/spark'];$('#ghetag').textContent='ETag '+etag();
  $('#ckpt').textContent=st&&st.last_event_id?String(st.last_event_id):'none';
  if(!S.animTank){shownRaw=S.raw.size;$('#rawn').textContent=shownRaw;level()}
  const Mm=S.marts,stale=Mm&&S.martV<S.rawV;
  $('#fctn').textContent=Mm?Mm.fct.length:'–';$('#drpn').textContent=Mm?Mm.repos.length:'–';$('#dacn').textContent=Mm?Mm.actors.length:'–';
- ['fct','drp','dac'].forEach(id=>$('#'+id+'n').setAttribute('fill',stale?'#e3b341':'#39d353'));
+ ['fct','drp','dac'].forEach(id=>$('#'+id+'n').setAttribute('fill',stale?'var(--warn)':'var(--g4)'));
  const cards=S.snap.slice(-4).reverse();
- $('#cards').innerHTML=cards.length?cards.map((r,k)=>`<g transform="translate(1306 ${216+k*44})" opacity="${r.to?.6:1}"><rect width="218" height="38" rx="10" fill="${r.to?'#0a1b12':'#132c1f'}" stroke="${r.to?'#1f3d2b':'#bc8cff'}" stroke-width="2"/><text x="10" y="17" font-size="12" font-weight="700" fill="#e8f6ec" font-family="JetBrains Mono">${r.total} events · ${r.actors} actors</text><text x="10" y="31" font-size="10.5" fill="#7fa08b" font-family="JetBrains Mono">${fmt(r.from).slice(5)} → ${r.to?fmt(r.to).slice(5):'current'}</text>${r.to?'':`<rect x="160" y="10" width="50" height="18" rx="9" fill="#ff6b4a"/><text x="185" y="23" text-anchor="middle" font-size="10" font-weight="800" fill="#1a0703">NULL</text>`}</g>`).join(''):`<text x="1415" y="290" text-anchor="middle" class="sub">empty: run dbt snapshot</text>`;
- for(let i=0;i<12;i++)$('#b'+i).setAttribute('fill',S.tests?(S.tests[i]?'#39d353':'#ff7b72'):'#0b1d13');
+ $('#cards').innerHTML=cards.length?cards.map((r,k)=>`<g transform="translate(1306 ${216+k*44})" opacity="${r.to?.6:1}"><rect width="218" height="38" rx="10" fill="${r.to?'var(--sunk)':'var(--panel2)'}" stroke="${r.to?'var(--edge)':'var(--plum)'}" stroke-width="2"/><text x="10" y="17" font-size="12" font-weight="700" fill="var(--ink)" font-family="JetBrains Mono">${r.total} events · ${r.actors} actors</text><text x="10" y="31" font-size="10.5" fill="var(--mute)" font-family="JetBrains Mono">${fmt(r.from).slice(5)} → ${r.to?fmt(r.to).slice(5):'current'}</text>${r.to?'':`<rect x="160" y="10" width="50" height="18" rx="9" fill="var(--acc)"/><text x="185" y="23" text-anchor="middle" font-size="10" font-weight="800" fill="var(--on-acc)">NULL</text>`}</g>`).join(''):`<text x="1415" y="290" text-anchor="middle" class="sub">empty: run dbt snapshot</text>`;
+ for(let i=0;i<12;i++)$('#b'+i).setAttribute('fill',S.tests?(S.tests[i]?'var(--good)':'var(--bad)'):'var(--sunk)');
  $('#testsum').textContent=S.tests?`${S.tests.filter(Boolean).length} / 12 pass`:'not run';
  if(Mm){const types=Object.entries(Mm.fct.reduce((a,r)=>(a[r.event_type]=(a[r.event_type]||0)+1,a),{})).sort((a,b)=>b[1]-a[1]).slice(0,4),pk=types[0][1];
-  $('#dashk').innerHTML=`<text x="1310" y="692" font-family="JetBrains Mono" font-size="13" fill="#39d353" font-weight="700">${Mm.fct.length} ev · ${new Set(Mm.fct.map(r=>r.actor_login).filter(x=>x!=null)).size} actors</text>`;
-  $('#dashb').innerHTML=types.map(([t,n],k)=>`<rect x="1310" y="${702+k*11}" width="${Math.max(3,n/pk*210)}" height="8" rx="3" fill="${['#39d353','#26a641','#58a6ff','#bc8cff'][k]}"/>`).join('')}
+  $('#dashk').innerHTML=`<text x="1310" y="692" font-family="JetBrains Mono" font-size="13" fill="var(--g4)" font-weight="700">${Mm.fct.length} ev · ${new Set(Mm.fct.map(r=>r.actor_login).filter(x=>x!=null)).size} actors</text>`;
+  $('#dashb').innerHTML=types.map(([t,n],k)=>`<rect x="1310" y="${702+k*11}" width="${Math.max(3,n/pk*210)}" height="8" rx="3" fill="${['var(--g4)','var(--g3)','var(--c3)','var(--plum)'][k]}"/>`).join('')}
  else{$('#dashk').innerHTML=`<text x="1310" y="696" class="sub">waits for dbt run</text>`;$('#dashb').innerHTML=''}
- const dagC={queued:'#2d5a3f',running:'#e3b341',success:'#39d353',failed:'#ff7b72',up_for_retry:'#e3b341',upstream_failed:'#ff7b72'};
- for(let i=0;i<4;i++){const d=S.dag&&S.dag[i];$('#pill'+i).setAttribute('stroke',d?dagC[d.s]:'#2d5a3f');$('#pill'+i).setAttribute('fill',d&&d.s==='success'?'#0e4429':d&&/fail/.test(d.s)?'#3a1512':'#0a1b12')}
+ const dagC={queued:'var(--edge2)',running:'var(--warn)',success:'var(--g4)',failed:'var(--bad)',up_for_retry:'var(--warn)',upstream_failed:'var(--bad)'};
+ for(let i=0;i<4;i++){const d=S.dag&&S.dag[i];$('#pill'+i).setAttribute('stroke',d?dagC[d.s]:'var(--edge2)');$('#pill'+i).setAttribute('fill',d&&d.s==='success'?'var(--g1)':d&&/fail/.test(d.s)?'var(--bad-soft)':'var(--sunk)')}
  const run=S.dag?S.dag.findIndex(d=>d.s==='running'||d.s==='up_for_retry'):-1;
  const tgt=[['ing','tank'],['fac','fct','drp','dac'],['vault'],['tests']];
- $('#beams').innerHTML=run>=0?tgt[run].map(id=>`<line x1="625" y1="130" x2="${M[id].cx}" y2="${M[id].y}" stroke="#e3b341" stroke-width="2" stroke-dasharray="6 8" opacity=".8"/>`).join(''):'';
+ $('#beams').innerHTML=run>=0?tgt[run].map(id=>`<line x1="625" y1="130" x2="${M[id].cx}" y2="${M[id].y}" stroke="var(--warn)" stroke-width="2" stroke-dasharray="6 8" opacity=".8"/>`).join(''):'';
  $('#clockchip').textContent='Simulated time '+fmt(S.clock)+' UTC';
  $('#console').innerHTML=S.log.map(([k,t])=>`<span class="${k}">${esc(t)}</span>`).join('\n');$('#console').scrollTop=1e9;
  missions();refreshInsp();
@@ -130,10 +128,10 @@ const OPS={
  run:{k:'r',l:'Build models',s:'dbt run',c:'var(--blue)',f:()=>dbtRun(),a:'run'},
  snap:{k:'s',l:'Snapshot',s:'dbt snapshot',c:'var(--plum)',f:()=>dbtSnapshot(),a:'snap'},
  test:{k:'t',l:'Test',s:'dbt test',c:'var(--amber)',f:()=>dbtTest(),a:'test'},
- news:{k:'n',l:'New activity',s:'events happen on GitHub',c:'#7fa08b',f:()=>{newActivity();floatText(155,150,'+ new events','#58a6ff');return true}},
- lost:{k:'x',l:'Lose the checkpoint',s:'rm data/state.json',c:'#7fa08b',f:()=>{lostState();floatText(420,350,'state.json deleted','#e3b341');return true}},
- bad:{k:'b',l:'Break it',s:'event with no actor',c:'#7fa08b',f:()=>{badEvent();floatText(155,150,'actor: null','#ff6b4a');return true}},
- reset:{k:'0',l:'Reset',s:'start over',c:'#7fa08b',f:()=>{resetSim();S.lastOp='reset';return true}}
+ news:{k:'n',l:'New activity',s:'events happen on GitHub',c:'var(--mute)',f:()=>{newActivity();floatText(155,150,'+ new events','var(--c3)');return true}},
+ lost:{k:'x',l:'Lose the checkpoint',s:'rm data/state.json',c:'var(--mute)',f:()=>{lostState();floatText(420,350,'state.json deleted','var(--warn)');return true}},
+ bad:{k:'b',l:'Break it',s:'event with no actor',c:'var(--mute)',f:()=>{badEvent();floatText(155,150,'actor: null','var(--acc)');return true}},
+ reset:{k:'0',l:'Reset',s:'start over',c:'var(--mute)',f:()=>{resetSim();S.lastOp='reset';return true}}
 };
 async function doOp(k){
  if(S.busy)return;const o=OPS[k];S.busy=true;lockBtns(true);
@@ -145,7 +143,7 @@ function lockBtns(on){document.querySelectorAll('#controls .cbtn').forEach(b=>b.
 function controls(){
  $('#controls').innerHTML=`<button class="cbtn big" id="op-dag"><span class="ic">▶</span><span><b>Run a day with Airflow</b><small>all 4 tasks</small></span><kbd>D</kbd></button><span class="lab">Steps</span>
  ${['ingest','run','snap','test'].map(k=>`<button class="cbtn" data-op="${k}"><span class="ic" style="background:${OPS[k].c}">${OPS[k].k.toUpperCase()}</span><span><b>${OPS[k].l}</b><small>${OPS[k].s}</small></span><kbd>${OPS[k].k.toUpperCase()}</kbd></button>`).join('')}<span class="lab">Make things happen</span>
- ${['news','lost','bad','reset'].map(k=>`<button class="cbtn" data-op="${k}"><span class="ic" style="background:#2d5a3f;color:#e8f6ec">${OPS[k].k.toUpperCase()}</span><span><b>${OPS[k].l}</b><small>${OPS[k].s}</small></span><kbd>${OPS[k].k.toUpperCase()}</kbd></button>`).join('')}`;
+ ${['news','lost','bad','reset'].map(k=>`<button class="cbtn" data-op="${k}"><span class="ic" style="background:var(--edge2);color:var(--ink)">${OPS[k].k.toUpperCase()}</span><span><b>${OPS[k].l}</b><small>${OPS[k].s}</small></span><kbd>${OPS[k].k.toUpperCase()}</kbd></button>`).join('')}`;
  $('#op-dag').onclick=dag;document.querySelectorAll('#controls [data-op]').forEach(b=>b.onclick=()=>doOp(b.dataset.op));
 }
 
@@ -286,7 +284,7 @@ $ dbt test      <span class="c">PASS=12 WARN=0 ERROR=0</span>
 }
 function notesView(){
  $('#v-notes').innerHTML=`<h1>Review notes</h1><p class="lede">Found while reading and running the code. The pipeline works and all 12 tests pass; these are the gaps a reviewer could raise.</p>
- ${NOTES.map(([sv,c,t,p,fix,f,hl])=>`<div class="note"><span class="sev" style="background:${c==='var(--mute)'?'#7fa08b':c}">${sv}</span><div><h3>${t}</h3><p>${p}</p><p><b>Fix:</b> ${fix}</p>${f?`<details><summary style="cursor:pointer;color:var(--mute)">Show ${esc(f)}, lines ${hl[0]}–${hl[1]}</summary><div style="margin-top:8px">${codeHTML(f,hl)}</div></details>`:''}</div></div>`).join('')}`;
+ ${NOTES.map(([sv,c,t,p,fix,f,hl])=>`<div class="note"><span class="sev" style="background:${c==='var(--mute)'?'var(--mute)':c}">${sv}</span><div><h3>${t}</h3><p>${p}</p><p><b>Fix:</b> ${fix}</p>${f?`<details><summary style="cursor:pointer;color:var(--mute)">Show ${esc(f)}, lines ${hl[0]}–${hl[1]}</summary><div style="margin-top:8px">${codeHTML(f,hl)}</div></details>`:''}</div></div>`).join('')}`;
  $('#v-notes').querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>scrollCode(d)));
 }
 let curFile='ingest_events.py';
