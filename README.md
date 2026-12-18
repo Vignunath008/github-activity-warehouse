@@ -172,6 +172,10 @@ Real screenshots from the 18 Dec 2026 run on my Mac.
 
 ![Dashboard showing top actors, apache/spark repo and SCD Type 2 history](images/dashboard-scd-history.png)
 
+### Dashboard — interactive: filter by event type (light theme, tooltip on hover)
+
+![Dashboard filtered to Pull Request Review events in the light theme, with a hover tooltip](images/dashboard-interactive.png)
+
 ## Project structure
 
 ```

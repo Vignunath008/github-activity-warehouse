@@ -73,10 +73,10 @@ const ST=[
  title:'Turn the marts into a page',
  why:'dashboard.py opens the warehouse read-only and writes one self-contained, interactive dashboard.html.',
  steps:[
- {t:'Read-only and schema-agnostic',p:'It connects with <code>read_only=True</code>, finds each mart with <code>information_schema</code> wherever dbt put it, and also reads dbt’s own <code>analytics/target/run_results.json</code> to show the latest test results.',e:'Look, don’t touch.',f:'dashboard.py',hl:[27,61]},
- {t:'The data it embeds',p:'Up to 20,000 of the newest rows of <code>fct_events</code>, every <code>dim_repos</code> row and the full <code>repos_snapshot</code> history go into the page as JSON, safely escaped.',e:'One query per table, packed into the HTML.',f:'dashboard.py',hl:[63,120]},
- {t:'An interactive page, no server',p:'The single <code>dashboard.html</code> has KPI cards, events per hour with hover tooltips, events by type and top actors (click to filter), time-range and search filters, the SCD history, a paged event feed, the test results, and links to the GitHub API endpoint each repo is ingested from.',e:'Open it in any browser, offline; everything is clickable.',f:'dashboard.py',hl:[265,330]}],
- q:[{q:'fct_events stores “pullrequestreviewevent”, but the dashboard shows “PR review”. Why?',o:['GitHub sends both','stg_github_events lower-cases event_type; the page maps it to a friendly label','dashboard.py renames it in SQL'],a:1,w:'Staging applies lower(event_type); the dashboard’s JavaScript only changes the label it displays.'}]}
+ {t:'Read-only and schema-agnostic',p:'It connects with <code>read_only=True</code> and finds each mart with <code>information_schema</code>, wherever dbt put it.',e:'Look, don’t touch.',f:'dashboard.py',hl:[27,60]},
+ {t:'One small cube of data',p:'A single query groups <code>fct_events</code> by event type, day, actor and repo with a count. That “cube”, plus <code>dim_repos</code> and the snapshot history, is embedded in the page as JSON (with <code>&lt;/</code> escaped).',e:'Pack the numbers once, then let the browser do the slicing.',f:'dashboard.py',hl:[61,93]},
+ {t:'Filters, tooltips and a sortable table',p:'In the browser, the event-type chips filter everything: the animated KPI counters, events by type and by day (hover for a tooltip), and the top-actors table, which you can search and sort by clicking its headers. A button switches light and dark.',e:'Click a chip and every number on the page re-computes.',f:'dashboard.py',hl:[401,483]}],
+ q:[{q:'fct_events stores “pullrequestreviewevent”, but the dashboard shows “Pull Request Review”. Why?',o:['GitHub sends both','stg_github_events lower-cases event_type; the page maps it to a friendly label','dashboard.py renames it in SQL'],a:1,w:'Staging applies lower(event_type); the dashboard’s JavaScript only changes the label it displays.'}]}
 ];
 
 const NOTES=[
