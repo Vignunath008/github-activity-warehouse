@@ -1,19 +1,3 @@
-"""Incremental + idempotent GitHub events ingestion into DuckDB.
-
-Deliverables covered:
-  1. Incremental API ingestion  - ETag conditional requests + a
-     last-event-id checkpoint per repo, so each run only pulls new events.
-  2. Idempotent data loading    - event_id is the PRIMARY KEY and inserts
-     use INSERT OR IGNORE, so re-running never creates duplicates.
-
-Run:
-    python ingest_events.py            # real GitHub API
-    python ingest_events.py --demo     # 3 sample events, no network/token
-
-Run it twice. The second run should print "new rows inserted: 0".
-That is your idempotency proof for interviews.
-"""
-
 import argparse
 import json
 import os
