@@ -1,5 +1,7 @@
 # Warehouse Line
 
+**Live:** https://warehouse-line.vercel.app
+
 A playable, animated guide to this pipeline. GitHub events fly through an ingest machine into a
 DuckDB tank, a dbt factory, a snapshot vault, 12 test bulbs and a dashboard, driven by buttons or
 keyboard shortcuts.
