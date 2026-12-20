@@ -226,3 +226,23 @@ GitHub: https://github.com/Vignunath008
 - **Snowflake:** `snowflake/export_events.py` exports raw events from DuckDB; 304 rows were loaded into Snowflake `GITHUB_WAREHOUSE.RAW.RAW_GITHUB_EVENTS`, and `snowflake/setup.sql` builds `ANALYTICS.FCT_EVENTS`, `DIM_ACTORS` and `DIM_REPOS`. Top actor in Snowflake matched the pandas report: heartsavior, 57 events.
 - **Regression testing in CI:** `.github/workflows/ci.yml` runs on every pull request and push to `main`: pytest, a seeded CI warehouse, `dbt run`, and `dbt test`.
 - **Defect logging:** real defects were logged as GitHub Issues #5 (Snowflake duplicate load on re-run), #6 (generated files in git status) and #7 (pandas report on empty warehouse), then fixed through pull requests #8 and #9 with CI checks before merge.
+
+### CI and defect logging proof
+
+![GitHub Actions CI — all runs green](images/github-actions-ci-green.png)
+
+![GitHub Issues #5 #6 #7 closed](images/github-issues-closed.png)
+
+![Pull requests merged](images/github-pull-requests-merged.png)
+
+### Snowflake proof
+
+![Snowflake raw row count — 304](images/snowflake-raw-row-count-304.png)
+
+![Snowflake FCT_EVENTS — 304 rows, 0 duplicates](images/snowflake-fct-events-duplicates-0.png)
+
+![Snowflake top actors](images/snowflake-top-actors.png)
+
+![Snowflake analytics tables](images/snowflake-analytics-tables.png)
+
+![Snowflake query history — success](images/snowflake-query-history-success.png)
