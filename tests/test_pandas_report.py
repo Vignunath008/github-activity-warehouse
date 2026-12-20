@@ -13,3 +13,7 @@ def test_report_counts_events_and_duplicates():
     report = build_report(df)
     assert "Total events: **3**" in report
     assert "Duplicate event_ids: **1**" in report
+
+def test_report_handles_empty_warehouse():
+    df = pd.DataFrame(columns=["event_id","event_type","repo_name","actor_login","event_at","event_date"])
+    assert "No events found" in build_report(df)
