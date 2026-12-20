@@ -3,14 +3,16 @@ const NS='http://www.w3.org/2000/svg';
 const TCOL={PullRequestReviewEvent:'var(--c1)',PullRequestReviewCommentEvent:'var(--c3)',IssueCommentEvent:'var(--c2)',PullRequestEvent:'var(--c7)',PushEvent:'var(--c4)',ForkEvent:'var(--c5)',WatchEvent:'var(--c8)',IssuesEvent:'var(--c6)',bad:'var(--bad)'};
 const MACH=[ // id, station index, x, y, w, h
  ['gh',0,40,150,230,190],['ing',0,320,360,200,150],['tank',1,570,330,180,260],['fac',2,815,380,200,170],
- ['fct',3,1060,290,170,84],['drp',3,1060,430,170,84],['dac',3,1060,570,170,84],['vault',4,1290,150,250,250],['tests',5,1290,450,250,170],['dash',7,1290,640,250,110],['air',6,560,30,640,120]];
+ ['fct',3,1060,290,170,84],['drp',3,1060,430,170,84],['dac',3,1060,570,170,84],['vault',4,1290,150,250,250],['tests',5,1290,450,250,170],['dash',7,1290,640,250,110],['air',6,560,30,640,120],
+ ['pd',8,1010,790,260,170],['sf',9,560,790,420,170],['ci',10,40,790,420,170],['dfx',10,1300,790,240,170]];
 const M=Object.fromEntries(MACH.map(([id,i,x,y,w,h])=>[id,{i,x,y,w,h,cx:x+w/2,cy:y+h/2}]));
 const PATHS={
  gh_ing:'M200 330 C 230 420, 280 430, 330 435',ing_tank:'M515 440 C 545 440, 560 400, 600 395',
  req:'M330 420 C 280 380, 240 360, 210 320',back:'M210 320 C 240 380, 280 400, 330 425',
  tank_fac:'M745 470 C 775 470, 790 465, 825 465',
  fac_fct:'M1005 440 C 1030 420, 1035 335, 1065 332',fac_drp:'M1005 465 C 1030 465, 1040 472, 1065 472',fac_dac:'M1005 490 C 1030 520, 1035 610, 1065 612',
- drp_vault:'M1225 470 C 1260 470, 1260 360, 1300 330',fct_dash:'M1225 330 C 1265 330, 1255 690, 1295 695',bounce:'M660 345 C 660 300, 690 290, 720 300'
+ drp_vault:'M1225 470 C 1260 470, 1260 360, 1300 330',fct_dash:'M1225 330 C 1265 330, 1255 690, 1295 695',bounce:'M660 345 C 660 300, 690 290, 720 300',
+ gh_ci:'M110 350 C 110 520, 110 640, 150 790',exp:'M660 650 C 660 700, 700 740, 700 790',dac_pd:'M1145 660 C 1145 710, 1145 750, 1145 790'
 };
 function buildScene(){
  const sv=$('#scene');
@@ -20,7 +22,7 @@ function buildScene(){
   <clipPath id="tankclip"><rect x="590" y="370" width="140" height="190" rx="6"/></clipPath>
   <linearGradient id="liq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--g4)"/><stop offset="1" stop-color="var(--g1)"/></linearGradient>
   <linearGradient id="cloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--panel2)"/><stop offset="1" stop-color="var(--panel)"/></linearGradient></defs>
- ${Object.values(PATHS).slice(0,2).concat([PATHS.tank_fac,PATHS.fac_fct,PATHS.fac_drp,PATHS.fac_dac,PATHS.drp_vault,PATHS.fct_dash]).map(d=>`<path class="pipe" d="${d}"/><path class="pipe2" d="${d}"/>`).join('')}
+ ${Object.values(PATHS).slice(0,2).concat([PATHS.tank_fac,PATHS.fac_fct,PATHS.fac_drp,PATHS.fac_dac,PATHS.drp_vault,PATHS.fct_dash,PATHS.gh_ci,PATHS.exp,PATHS.dac_pd]).map(d=>`<path class="pipe" d="${d}"/><path class="pipe2" d="${d}"/>`).join('')}
  <g id="beams"></g>
  ${mach('gh',`<path d="M70 300 C 30 300, 30 240, 75 238 C 72 195, 130 180, 150 210 C 170 160, 250 170, 245 225 C 285 228, 285 300, 245 300 Z" fill="url(#cloud)" class="frame"/><text class="lbl" x="155" y="258" text-anchor="middle">GitHub API</text><text class="sub" x="155" y="280" text-anchor="middle" id="ghsub">apache/spark · 300 events</text><g id="ghgrid"></g><text class="sub mono" x="155" y="342" text-anchor="middle" id="ghetag" font-family="JetBrains Mono">ETag —</text>`)}
  ${mach('ing',`${box('ing')}<text class="lbl" x="420" y="392" text-anchor="middle">ingest_events.py</text><text class="sub" x="420" y="412" text-anchor="middle">ETag + checkpoint</text>
@@ -37,6 +39,13 @@ function buildScene(){
  ${mach('air',`<rect class="frame" x="560" y="30" width="640" height="120" rx="22"/><circle cx="625" cy="90" r="40" fill="var(--sunk)" stroke="var(--edge2)" stroke-width="3"/>${Array.from({length:12},(_,i)=>`<line x1="625" y1="56" x2="625" y2="62" stroke="var(--mute)" stroke-width="2" transform="rotate(${i*30} 625 90)"/>`).join('')}<line id="hand" x1="625" y1="90" x2="625" y2="62" stroke="var(--acc)" stroke-width="4" stroke-linecap="round"/><circle cx="625" cy="90" r="5" fill="var(--acc)"/>
    <text class="lbl" x="685" y="66">Airflow DAG</text><text class="sub" x="685" y="86">github_activity_warehouse · @daily · retries 1</text>
    ${['ingest_events','dbt_run','dbt_snapshot','dbt_test'].map((t,i)=>`<g transform="translate(${685+i*128} 102)"><rect id="pill${i}" width="118" height="30" rx="15" fill="var(--sunk)" stroke="var(--edge2)" stroke-width="2"/><text x="59" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink2)" font-family="JetBrains Mono" id="pillt${i}">${t}</text></g>`).join('')}`)}
+ <line x1="40" x2="1540" y1="768" y2="768" stroke="var(--edge2)" stroke-dasharray="3 9"/><text class="sub" x="40" y="760" font-weight="600">Beyond the Airflow DAG: run on demand, or by GitHub on every pull request</text>
+ ${mach('ci',`${box('ci',18)}<text class="lbl" x="62" y="826">GitHub Actions CI</text><text id="cistat" x="440" y="826" text-anchor="end" font-size="13" font-weight="700" fill="var(--mute)">idle</text><text class="sub" x="62" y="846">CI Regression Tests · pull request and push to main</text>${['pytest','seed','dbt run','dbt test'].map((t,i)=>`<g transform="translate(${62+i*96} 868)"><circle id="cil${i}" cx="16" cy="16" r="14" fill="var(--sunk)" stroke="var(--edge2)" stroke-width="2"/><text x="16" y="52" text-anchor="middle" font-size="12" fill="var(--ink2)" font-family="JetBrains Mono">${t}</text></g>`).join('')}<text class="sub" x="62" y="944" font-size="12">issues #5 #6 #7 → fixed in pull requests #8 and #9</text>`)}
+ ${mach('sf',`${box('sf',18)}<g transform="translate(592 826)">${[0,60,120].map(a=>`<line x1="-15" y1="0" x2="15" y2="0" stroke="var(--c3)" stroke-width="3.5" stroke-linecap="round" transform="rotate(${a})"/>`).join('')}</g><text class="lbl" x="620" y="826">Snowflake</text><text class="sub" x="620" y="846">GITHUB_WAREHOUSE · RAW → ANALYTICS</text>
+   <text class="sub" x="582" y="892">RAW_GITHUB_EVENTS</text><text id="sfraw" x="582" y="930" font-family="JetBrains Mono" font-weight="800" font-size="30" fill="var(--ink)">–</text>
+   <text class="sub" x="782" y="892">FCT_EVENTS</text><text id="sffct" x="782" y="930" font-family="JetBrains Mono" font-weight="800" font-size="30" fill="var(--ink)">–</text><text id="sfdup" x="968" y="946" text-anchor="end" font-family="JetBrains Mono" font-size="12.5" font-weight="700" fill="var(--mute)">not loaded</text>`)}
+ ${mach('pd',`${box('pd',18)}<text class="lbl" x="1030" y="826">pandas report</text><text class="sub" x="1030" y="846">reports/pandas_report.md</text><g id="pdk"></g>`)}
+ ${mach('dfx',`${box('dfx',18)}<text class="lbl" x="1320" y="826" font-size="15">Defects found and fixed</text>${[['#5','Snowflake duplicate load','PR #9'],['#6','Untracked generated files','PR #8'],['#7','Empty-warehouse report','PR #9']].map(([n,t,p],i)=>`<g transform="translate(1320 ${846+i*34})"><circle id="dfd${i}" cx="8" cy="12" r="6.5" fill="var(--good)"/><text x="24" y="16" font-size="11.5" font-weight="700" fill="var(--ink)">${n} ${t}</text><text id="dft${i}" x="24" y="30" font-size="10.5" font-family="Inter,system-ui,sans-serif" fill="var(--mute)">closed · fixed in ${p}</text></g>`).join('')}`)}
  ${Object.entries(PATHS).map(([k,d])=>`<path id="p_${k}" d="${d}" fill="none" stroke="none"/>`).join('')}
  <g id="tiles"></g><g id="floats"></g>`;
  sv.querySelectorAll('.stn').forEach(g=>{const go=()=>{selStation(M[g.dataset.m].i,g.dataset.m);setTab('learn');const r=$('#insp').getBoundingClientRect();if(r.top>innerHeight-120)$('#insp').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})};g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
@@ -88,6 +97,23 @@ async function animate(op,ok){
   for(let i=0;i<12;i++){$('#b'+i).setAttribute('fill','var(--sunk)')}
   for(let i=0;i<12;i++){await sleep(70);$('#b'+i).setAttribute('fill',S.tests[i]?'var(--good)':'var(--bad)')}
   paint();floatText(1415,440,ok?'PASS=12':'FAIL: '+S.tests.filter(x=>!x).length+' tests',ok?'var(--good)':'var(--bad)');await sleep(400);return}
+ if(op==='pandas'){
+  if(!ok){floatText(1140,880,'Catalog Error: no fct_events','var(--bad)');await sleep(800);return}
+  for(let i=0;i<10;i++)fly('dac_pd',{color:'var(--c5)',delay:i*60,dur:650});
+  await sleep(1300);paint();flash('pd','var(--c5)');floatText(1140,880,'report written','var(--c5)');await sleep(300);return}
+ if(op==='cloud'){
+  if(!ok){floatText(770,880,'no raw table yet','var(--bad)');await sleep(800);return}
+  for(let i=0;i<16;i++)fly('exp',{color:'var(--c3)',delay:i*50,dur:700});
+  await sleep(1500);paint();flash('sf','var(--c3)');const d=S.sf.marts.dupes;floatText(770,880,d?d+' duplicates!':'0 duplicates',d?'var(--bad)':'var(--good)');await sleep(300);return}
+ if(op==='ci'){
+  for(let i=0;i<4;i++){$('#cil'+i).setAttribute('fill','var(--sunk)');$('#cil'+i).setAttribute('stroke','var(--edge2)')}
+  $('#cistat').textContent='running…';$('#cistat').setAttribute('fill','var(--warn)');
+  fly('gh_ci',{color:'var(--ink2)',w:24,h:14,dur:900});floatText(150,380,'pull request','var(--ink2)');await sleep(950);
+  for(let i=0;i<4;i++){const st=S.ci.steps[i],el=$('#cil'+i);
+   if(st==='skipped'){el.setAttribute('stroke','var(--edge2)');continue}
+   el.setAttribute('fill','var(--warn)');el.setAttribute('stroke','var(--warn)');await sleep(450);
+   el.setAttribute('fill',st==='pass'?'var(--good)':'var(--bad)');el.setAttribute('stroke',st==='pass'?'var(--good)':'var(--bad)')}
+  paint();floatText(250,880,S.ci.ok?'all checks passed':'CI failed',S.ci.ok?'var(--good)':'var(--bad)');await sleep(300);return}
 }
 /* static paint of the live state */
 function paint(){
@@ -115,6 +141,21 @@ function paint(){
  $('#beams').innerHTML=run>=0?tgt[run].map(id=>`<line x1="625" y1="130" x2="${M[id].cx}" y2="${M[id].y}" stroke="var(--warn)" stroke-width="2" stroke-dasharray="6 8" opacity=".8"/>`).join(''):'';
  $('#clockchip').textContent='Simulated time '+fmt(S.clock)+' UTC';
  $('#console').innerHTML=S.log.map(([k,t])=>`<span class="${k}">${esc(t)}</span>`).join('\n');$('#console').scrollTop=1e9;
+ /* pandas report machine */
+ const PD=S.pd;
+ $('#pdk').innerHTML=PD&&PD.ok?`<text x="1030" y="896" font-family="JetBrains Mono" font-weight="800" font-size="30" fill="var(--ink)">${PD.total}</text><text class="sub" x="1030" y="916">events profiled</text><text x="1030" y="944" font-family="JetBrains Mono" font-size="12.5" font-weight="700" fill="var(--ink2)">${PD.actors} actors · ${PD.repos} repo</text><text x="1254" y="944" text-anchor="end" font-family="JetBrains Mono" font-size="12.5" font-weight="700" fill="${PD.dupes||PD.nulls?'var(--bad)':'var(--good)'}">${PD.dupes} dup · ${PD.nulls} null</text>`
+  :PD&&PD.err?`<text x="1030" y="896" font-size="13" font-weight="700" fill="var(--bad)">Catalog Error</text><text class="sub" x="1030" y="916">fct_events does not exist yet</text>`
+  :`<text class="sub" x="1030" y="900">runs on fct_events (after dbt run)</text>`;
+ /* Snowflake machine */
+ const sf=S.sf,sm=sf.marts;
+ $('#sfraw').textContent=sf.loads?sf.rows.length:'–';$('#sffct').textContent=sm?sm.fct:'–';
+ const sd=$('#sfdup');sd.textContent=sm?(sm.dupes?sm.dupes+' duplicates':'0 duplicates'):'not loaded';sd.setAttribute('fill',sm?(sm.dupes?'var(--bad)':'var(--good)'):'var(--mute)');
+ /* CI lamps */
+ for(let i=0;i<4;i++){const st=S.ci&&S.ci.steps[i],c=st==='pass'?'var(--good)':st==='fail'?'var(--bad)':null;$('#cil'+i).setAttribute('fill',c||'var(--sunk)');$('#cil'+i).setAttribute('stroke',c||'var(--edge2)')}
+ const cs=$('#cistat');cs.textContent=S.ci?(S.ci.ok?'✓ passed · run '+S.ci.n:'✕ failed · run '+S.ci.n):'idle';cs.setAttribute('fill',S.ci?(S.ci.ok?'var(--good)':'var(--bad)'):'var(--mute)');
+ /* defect board and replay toggles */
+ [[0,S.def5],[2,S.def7]].forEach(([i,on])=>{$('#dfd'+i).setAttribute('fill',on?'var(--bad)':'var(--good)');$('#dft'+i).textContent=on?'replayed in the simulator':['closed · fixed in PR #9','','closed · fixed in PR #9'][i]});
+ [['def5','OFF: the load starts with TRUNCATE','ON: the load skips TRUNCATE',S.def5],['def7','OFF: the empty-report guard is there','ON: the pull request removes the guard',S.def7]].forEach(([k,off,on,v])=>{const b=document.querySelector(`[data-op="${k}"]`);if(b){b.querySelector('small').textContent=v?on:off;b.classList.toggle('on',v)}});
  missions();refreshInsp();
 }
 function draw(){paint()}
@@ -131,7 +172,12 @@ const OPS={
  news:{k:'n',l:'New activity',s:'events happen on GitHub',c:'var(--mute)',f:()=>{newActivity();floatText(155,150,'+ new events','var(--c3)');return true}},
  lost:{k:'x',l:'Lose the checkpoint',s:'rm data/state.json',c:'var(--mute)',f:()=>{lostState();floatText(420,350,'state.json deleted','var(--warn)');return true}},
  bad:{k:'b',l:'Break it',s:'event with no actor',c:'var(--mute)',f:()=>{badEvent();floatText(155,150,'actor: null','var(--acc)');return true}},
- reset:{k:'0',l:'Reset',s:'start over',c:'var(--mute)',f:()=>{resetSim();S.lastOp='reset';return true}}
+ reset:{k:'0',l:'Reset',s:'start over',c:'var(--mute)',f:()=>{resetSim();S.lastOp='reset';return true}},
+ pandas:{k:'p',l:'pandas report',s:'analysis/pandas_report.py',c:'var(--c5)',f:()=>pandasReport(),a:'pandas'},
+ cloud:{k:'e',l:'Copy to Snowflake',s:'export, load, rebuild marts',c:'var(--c3)',f:()=>snowflakeCopy(),a:'cloud'},
+ ci:{k:'c',l:'Open a pull request',s:'GitHub Actions runs CI',c:'var(--ink2)',f:()=>ciRun(),a:'ci'},
+ def5:{k:'5',l:'Replay defect #5',s:'',c:'var(--bad)',f:()=>{toggleDef('def5');return true}},
+ def7:{k:'7',l:'Replay defect #7',s:'',c:'var(--bad)',f:()=>{toggleDef('def7');return true}}
 };
 async function doOp(k){
  if(S.busy)return;const o=OPS[k];S.busy=true;lockBtns(true);
@@ -141,9 +187,12 @@ async function doOp(k){
 async function dag(){if(S.busy)return;lockBtns(true);spin(true);S.dagOk=false;await runDag();S.dagOk=S.dag.every(d=>d.s==='success');spin(false);lockBtns(false);paint()}
 function lockBtns(on){document.querySelectorAll('#controls .cbtn').forEach(b=>b.setAttribute('aria-disabled',on))}
 function controls(){
+ const btn=(k,ic)=>`<button class="cbtn" data-op="${k}"><span class="ic" style="background:${ic||OPS[k].c};${ic?'color:var(--ink)':''}">${OPS[k].k.toUpperCase()}</span><span><b>${OPS[k].l}</b><small>${OPS[k].s}</small></span><kbd>${OPS[k].k.toUpperCase()}</kbd></button>`;
  $('#controls').innerHTML=`<button class="cbtn big" id="op-dag"><span class="ic">▶</span><span><b>Run a day with Airflow</b><small>all 4 tasks</small></span><kbd>D</kbd></button><span class="lab">Steps</span>
- ${['ingest','run','snap','test'].map(k=>`<button class="cbtn" data-op="${k}"><span class="ic" style="background:${OPS[k].c}">${OPS[k].k.toUpperCase()}</span><span><b>${OPS[k].l}</b><small>${OPS[k].s}</small></span><kbd>${OPS[k].k.toUpperCase()}</kbd></button>`).join('')}<span class="lab">Make things happen</span>
- ${['news','lost','bad','reset'].map(k=>`<button class="cbtn" data-op="${k}"><span class="ic" style="background:var(--edge2);color:var(--ink)">${OPS[k].k.toUpperCase()}</span><span><b>${OPS[k].l}</b><small>${OPS[k].s}</small></span><kbd>${OPS[k].k.toUpperCase()}</kbd></button>`).join('')}`;
+ ${['ingest','run','snap','test'].map(k=>btn(k)).join('')}<span class="lab">Beyond the DAG</span>
+ ${['pandas','cloud','ci'].map(k=>btn(k)).join('')}<span class="lab">Make things happen</span>
+ ${['news','lost','bad','reset'].map(k=>btn(k,'var(--edge2)')).join('')}<span class="lab">Replay a defect</span>
+ ${['def5','def7'].map(k=>btn(k,'var(--bad-soft)')).join('')}`;
  $('#op-dag').onclick=dag;document.querySelectorAll('#controls [data-op]').forEach(b=>b.onclick=()=>doOp(b.dataset.op));
 }
 
@@ -157,14 +206,20 @@ const MIS=[
  ['Make history','New activity, then run a day (or ingest → models → snapshot).',()=>S.snap.some(r=>r.to),'SCD Type 2: the old row was closed (dbt_valid_to filled) and a new current row added. Nothing was overwritten.'],
  ['Prove idempotency','Lose the checkpoint, then Ingest.',()=>S.last&&S.last.op==='ingest'&&S.last.lost&&S.last.fetched>0&&S.last.inserted<S.last.fetched,'All events were fetched again, but the event_id primary key and INSERT OR IGNORE skipped every one already stored.'],
  ['Break the tests','Break it, then ingest, build models and test.',()=>S.tests&&S.tests.some(x=>!x),'A NULL actor fails not_null on stg_github_events.actor_login and dim_actors.actor_login. The relationships test ignores NULLs.'],
- ['Run a whole day','Press Run a day with Airflow.',()=>!!S.dagOk,'Airflow ran ingest_events >> dbt_run >> dbt_snapshot >> dbt_test, each only after the one before succeeded.']
+ ['Run a whole day','Press Run a day with Airflow.',()=>!!S.dagOk,'Airflow ran ingest_events >> dbt_run >> dbt_snapshot >> dbt_test, each only after the one before succeeded.'],
+ ['Profile it with pandas','Build the models, then press pandas report.',()=>S.pd&&S.pd.ok,'pandas read fct_events and counted events, actors, duplicate ids and nulls, then wrote reports/pandas_report.md.'],
+ ['Copy it to Snowflake','Ingest, then press Copy to Snowflake.',()=>S.sf.rows.length>0&&!!S.sf.marts,'The raw events were exported to CSV, loaded into RAW_GITHUB_EVENTS, and the marts were rebuilt in SQL.'],
+ ['Re-run the load safely','Press Copy to Snowflake a second time.',()=>S.sf.loads>=2&&!!S.sf.marts&&S.sf.marts.dupes===0&&!S.def5,'The load starts with TRUNCATE, so a second run leaves the same rows and zero duplicates. That is the fix for issue #5.'],
+ ['Replay defect #5','Turn on Replay defect #5, then Copy to Snowflake twice.',()=>!!S.sf.marts&&S.sf.marts.dupes>0,'Without the TRUNCATE, COPY INTO appended a second copy. Snowflake records the PRIMARY KEY but does not enforce it, so FCT_EVENTS ended up with duplicates.'],
+ ['Watch CI go green','Press Open a pull request.',()=>!!S.ci&&S.ci.ok,'pytest, the seeded warehouse, dbt run and dbt test all passed, so the pull request is safe to merge.'],
+ ['Catch a regression','Turn on Replay defect #7, then open a pull request.',()=>!!S.ci&&!S.ci.ok,'The regression test for issue #7 failed, so CI caught the bug before the merge. A red run stops at the first failing step.']
 ];
 const done=store.get('mis',{});let toastT=0;
 function missions(){
  let fresh=null;MIS.forEach((m,i)=>{if(!done[i]&&S&&m[2]()){done[i]=1;fresh=fresh??i}});
  if(fresh!=null){store.set('mis',done);toast(MIS[fresh][0],MIS[fresh][3])}
  const n=Object.keys(done).length,next=MIS.findIndex((m,i)=>!done[i]);
- $('#xpn').textContent=n;$('#xpbar').style.width=n/MIS.length*100+'%';
+ $('#xpn').textContent=n;$('#xpt').textContent=MIS.length;$('#xpbar').style.width=n/MIS.length*100+'%';
  $('#missions').innerHTML=MIS.map((m,i)=>`<div class="mi${done[i]?' done':i===next?' next':''}"><span class="ck">${done[i]?'✓':i+1}</span><span>${esc(m[0])}<small>${esc(done[i]?m[3]:m[1])}</small></span></div>`).join('');
 }
 function toast(t,b){const el=$('#toast');el.innerHTML=`<b>Mission complete: ${esc(t)}</b><span>${esc(b)}</span>`;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),5200)}
@@ -180,20 +235,20 @@ function refreshInsp(force){
  const P=$('#ipanel');if(!P)return;
  if(tab==='learn'){if(!force&&P.dataset.t==='learn'&&P.dataset.k===sel+'.'+stepI)return;
   const s=ST[sel],p=s.steps[stepI];(seen[s.id]=seen[s.id]||[]);if(!seen[s.id].includes(stepI))seen[s.id].push(stepI);store.set('seen',seen);
-  const f=p.f?p:[...s.steps.slice(0,stepI+1)].reverse().find(x=>x.f)||s.steps.find(x=>x.f);const q=s.q[0];
+  const f=p.f?p:[...s.steps.slice(0,stepI+1)].reverse().find(x=>x.f)||s.steps.find(x=>x.f);const TLAB={airflow:'Airflow + Docker',dashboard:'after the DAG',analysis:'pandas',snowflake:'Snowflake',ci:'GitHub Actions'};
   P.dataset.t='learn';P.dataset.k=sel+'.'+stepI;
-  P.innerHTML=`<div class="row" style="justify-content:space-between"><span class="tag" style="background:${TASKC[s.task]}">${s.task==='airflow'?'Airflow + Docker':s.task==='dashboard'?'after the DAG':s.task}</span><span class="hint" style="color:var(--mute);font-size:13px">Stage ${sel+1} of 8 · ${esc(s.n)}</span></div>
+  P.innerHTML=`<div class="row" style="justify-content:space-between"><span class="tag" style="background:${TASKC[s.task]}">${TLAB[s.task]||s.task}</span><span class="hint" style="color:var(--mute);font-size:13px">Stage ${sel+1} of ${ST.length} · ${esc(s.n)}</span></div>
   <h2>${esc(s.title)}</h2><p>${esc(s.why)}</p>
   <div class="stp">${s.steps.map((x,i)=>`<button data-s="${i}" class="${i===stepI?'on':seen[s.id].includes(i)?'seen':''}" aria-label="Step ${i+1}: ${esc(x.t)}"></button>`).join('')}</div>
   <h3 style="font-size:17px;margin:6px 0">${esc(p.t)}</h3><p>${p.p}</p><div class="plain"><b>In plain words</b>${esc(p.e)}</div>
   ${f&&f.f?`<div style="font:600 12px JetBrains Mono,monospace;color:var(--mute);margin:10px 0 6px">${esc(f.f)}${f.hl?` · lines ${f.hl[0]}–${f.hl[1]}`:''}</div>${codeHTML(f.f,f.hl)}`:''}
-  <div class="row" style="margin-top:12px"><button class="btn" id="sp"${sel===0&&stepI===0?' disabled':''}>←</button><button class="btn go" id="sn" style="flex:1">${stepI<s.steps.length-1?'Next step':sel<7?'Next stage: '+esc(ST[sel+1].n):'Done'}</button></div>
-  <div class="quiz card" style="margin-top:12px;padding:12px;background:var(--bg2)"><b style="font-size:14px">Quick check: ${esc(q.q)}</b><div class="opts">${q.o.map((o,i)=>`<button data-o="${i}">${esc(o)}</button>`).join('')}</div><div class="fb" id="qfb"></div></div>`;
+  <div class="row" style="margin-top:12px"><button class="btn" id="sp"${sel===0&&stepI===0?' disabled':''}>←</button><button class="btn go" id="sn" style="flex:1">${stepI<s.steps.length-1?'Next step':sel<ST.length-1?'Next stage: '+esc(ST[sel+1].n):'Done'}</button></div>
+  ${s.q.map((q,qi)=>`<div class="quiz card" data-qi="${qi}" style="margin-top:12px;padding:12px;background:var(--bg2)"><b style="font-size:14px">Quick check: ${esc(q.q)}</b><div class="opts">${q.o.map((o,i)=>`<button data-o="${i}">${esc(o)}</button>`).join('')}</div><div class="fb"></div></div>`).join('')}`;
   scrollCode(P);
   P.querySelectorAll('.stp button').forEach(b=>b.onclick=()=>{stepI=+b.dataset.s;refreshInsp(true)});
   $('#sp').onclick=()=>{if(stepI>0)stepI--;else if(sel>0){sel--;stepI=ST[sel].steps.length-1}selStation(sel);stepI=Math.max(0,stepI);refreshInsp(true)};
-  $('#sn').onclick=()=>{if(stepI<s.steps.length-1)stepI++;else if(sel<7){selStation(sel+1);return}refreshInsp(true)};
-  P.querySelectorAll('.quiz .opts button').forEach(b=>b.onclick=()=>{const o=+b.dataset.o;P.querySelectorAll('.quiz .opts button').forEach((x,i)=>x.className=i===q.a?'ok':i===o?'no':'');$('#qfb').textContent=(o===q.a?'Right. ':'Not quite. ')+q.w});
+  $('#sn').onclick=()=>{if(stepI<s.steps.length-1)stepI++;else if(sel<ST.length-1){selStation(sel+1);return}refreshInsp(true)};
+  P.querySelectorAll('.quiz').forEach(box=>{const q=s.q[+box.dataset.qi];box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const o=+b.dataset.o;box.querySelectorAll('.opts button').forEach((x,i)=>x.className=i===q.a?'ok':i===o?'no':'');box.querySelector('.fb').textContent=(o===q.a?'Right. ':'Not quite. ')+q.w})});
   return}
  P.dataset.t=tab;P.dataset.k='';
  if(tab==='follow')return follow(P);
@@ -224,6 +279,8 @@ function tables(P){
  <h3 style="margin:12px 0 6px">raw_github_events · ${S.raw.size} rows</h3>${rows.length?`<div class="scroll"><table><tr><th>event_id</th><th>event_type</th><th>actor</th></tr>${rows.map(r=>`<tr><td>${r.id}</td><td>${esc(r.type)}</td><td>${r.actor==null?'NULL':esc(r.actor)}</td></tr>`).join('')}</table></div>`:'<p>empty</p>'}
  <h3 style="margin:14px 0 6px">dim_actors (top 6)</h3>${Mm?`<div class="scroll"><table><tr><th>actor_login</th><th>total</th><th>repos</th></tr>${[...Mm.actors].sort((a,b)=>b.total-a.total).slice(0,6).map(r=>`<tr><td>${r.key==null?'NULL':esc(r.key)}</td><td>${r.total}</td><td>${r.distinct}</td></tr>`).join('')}</table></div>`:'<p>not built</p>'}
  <h3 style="margin:14px 0 6px">repos_snapshot</h3>${S.snap.length?`<div class="scroll"><table><tr><th>events</th><th>actors</th><th>valid_from</th><th>valid_to</th></tr>${S.snap.map(r=>`<tr><td>${r.total}</td><td>${r.actors}</td><td>${fmt(r.from)}</td><td>${r.to?fmt(r.to):'NULL'}</td></tr>`).join('')}</table></div>`:'<p>empty</p>'}
+ <h3 style="margin:14px 0 6px">reports/pandas_report.md</h3>${S.pd&&S.pd.ok?`<div class="code" style="padding:8px 12px;white-space:pre">- Total events: **${S.pd.total}**\n- Distinct actors: **${S.pd.actors}**\n- Distinct repos: **${S.pd.repos}**\n- Duplicate event_ids: **${S.pd.dupes}**\n- Rows with any null: **${S.pd.nulls}**\n\nTop actors: ${S.pd.top.slice(0,3).map(t=>esc(t[0])+' '+t[1]).join(', ')}</div>`:'<p>not written yet</p>'}
+ <h3 style="margin:14px 0 6px">Snowflake</h3>${S.sf.marts?`<div class="code" style="padding:8px 12px;white-space:pre">RAW_GITHUB_EVENTS  ${S.sf.rows.length} rows\nFCT_EVENTS         ${S.sf.marts.fct} rows\ndistinct event ids ${S.sf.marts.distinct}\nduplicates         ${S.sf.marts.dupes}\ntop actor          ${esc(S.sf.marts.top[0])} (${S.sf.marts.top[1]})</div>`:'<p>not loaded yet</p>'}
  <h3 style="margin:14px 0 6px">data/state.json</h3><div class="code" style="padding:8px 12px;white-space:pre">${esc(JSON.stringify(S.state,null,2))}</div>`;
 }
 
@@ -253,14 +310,20 @@ const SCEN=[
  ['Two actors differ only by case: “Alice” and “alice”.',['unique_dim_actors_actor_login fails','No test fails'],1,'Staging lower-cases actor_login, so both become “alice” and dim_actors groups them into one row.']
 ];
 function challengesView(){
- $('#v-challenges').innerHTML=`<h1>Challenges</h1><p class="lede">Three quick games. Drag the pieces, or tap a piece and then tap a slot.</p>
+ $('#v-challenges').innerHTML=`<h1>Challenges</h1><p class="lede">Five quick games. Drag the pieces, or tap a piece and then tap a slot.</p>
  <div class="games">
   <div class="card game" id="g1"><h2>Build the DAG</h2><p>Put the four Airflow tasks in the order the DAG runs them.</p><div class="pool"></div><div class="slots"></div><div class="row"><button class="btn go chk">Check</button><button class="btn rst">Reset</button></div><div class="fb msg"></div></div>
   <div class="card game" id="g2"><h2>Which test fails?</h2><p>Five situations. Predict what dbt test says.</p><div id="sc"></div></div>
   <div class="card game" id="g3"><h2>Fix the checkpoint bug</h2><p>Order these steps of <code>main()</code> so a failed load can never lose events.</p><div class="pool"></div><div class="slots"></div><div class="row"><button class="btn go chk">Check</button><button class="btn rst">Reset</button></div><div class="fb msg"></div></div>
+  <div class="card game" id="g4"><h2>Build the CI workflow</h2><p>Put the steps of <code>ci.yml</code> in the order GitHub runs them.</p><div class="pool"></div><div class="slots"></div><div class="row"><button class="btn go chk">Check</button><button class="btn rst">Reset</button></div><div class="fb msg"></div></div>
+  <div class="card game" id="g5"><h2>Order the Snowflake load</h2><p>Put the steps of <code>load_to_snowflake.py</code> in order, with the fix for issue #5 in the right place.</p><div class="pool"></div><div class="slots"></div><div class="row"><button class="btn go chk">Check</button><button class="btn rst">Reset</button></div><div class="fb msg"></div></div>
  </div>`;
  dragGame($('#g1'),['ingest_events','dbt_run','dbt_snapshot','dbt_test'],['ingest_events','dbt_run','dbt_snapshot','dbt_test'],(ok,n)=>{$('#g1 .msg').textContent=ok?'Correct: ingest_events >> dbt_run >> dbt_snapshot >> dbt_test. Each runs only if the one before succeeded.':`${n} of 4 in place. Raw data comes first; tests come last.`});
  dragGame($('#g3'),['fetch_new_events(...)','con = duckdb.connect(...)','load_events(con, events)','con.close()','save_state(state)'],['fetch_new_events(...)','con = duckdb.connect(...)','load_events(con, events)','con.close()','save_state(state)'],(ok,n)=>{$('#g3 .msg').innerHTML=ok?'Fixed. Save the checkpoint only after the load succeeded. In the repo today, <code>save_state</code> runs on line 130, before the load on line 133, so a failed load would skip those events next time.':`${n} of 5 in place. Where should the bookmark be written: before or after the data is safely stored?`});
+ const CI=['actions/checkout@v4','actions/setup-python@v5','pip install pandas duckdb pytest dbt-duckdb','python -m pytest -q','python scripts/seed_ci_db.py','dbt run --profiles-dir .','dbt test --profiles-dir .'];
+ dragGame($('#g4'),CI,CI,(ok,n)=>{$('#g4 .msg').textContent=ok?'Correct: install, run the Python tests, seed a warehouse, build the models, then test the data. It is a mini pipeline.':`${n} of 7 in place. The warehouse has to exist before dbt builds on it.`});
+ const SFL=['connect with credentials from environment variables','TRUNCATE TABLE IF EXISTS RAW_GITHUB_EVENTS','PUT the CSV into the table stage','COPY INTO RAW_GITHUB_EVENTS','SELECT COUNT(*) and print the row count'];
+ dragGame($('#g5'),SFL,SFL,(ok,n)=>{$('#g5 .msg').textContent=ok?'Fixed. Emptying the table first (issue #5) makes the load safe to repeat.':`${n} of 5 in place. What must happen before the new rows go in?`});
  let si=0,score=0;const sc=()=>{const box=$('#sc');if(si>=SCEN.length){box.innerHTML=`<div class="fcard"><b style="font-size:20px">${score} / ${SCEN.length}</b><p style="color:var(--ink2)">${score===SCEN.length?'Perfect. You know exactly what the tests guard.':'Try the Break it button in Play to see a real failure.'}</p><button class="btn go" id="again">Play again</button></div>`;$('#again').onclick=()=>{si=0;score=0;sc()};return}
   const [t,o,a,w]=SCEN[si];box.innerHTML=`<div class="fcard"><div style="color:var(--mute);font-size:13px">${si+1} of ${SCEN.length} · score ${score}</div><b style="display:block;margin:6px 0 10px">${esc(t)}</b><div class="quiz"><div class="opts">${o.map((x,i)=>`<button data-o="${i}">${esc(x)}</button>`).join('')}</div></div><div class="fb" id="scfb"></div></div>`;
   box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const k=+b.dataset.o;if(k===a)score++;box.querySelectorAll('.opts button').forEach((x,i)=>{x.className=i===a?'ok':i===k?'no':'';x.disabled=true});$('#scfb').innerHTML=`${k===a?'Right.':'Not quite.'} ${esc(w)} <button class="btn" id="nxt" style="margin-top:8px;width:100%">Next</button>`;$('#nxt').onclick=()=>{si++;sc()}})};
@@ -280,7 +343,18 @@ $ dbt run       <span class="c">PASS=4</span>   $ dbt snapshot <span class="c">P
 $ dbt test      <span class="c">PASS=12 WARN=0 ERROR=0</span>
 +1 event → snapshot: 3/2 closed, 4/3 current
 <span class="d">dbt-core 1.12.8 · dbt-duckdb 1.12.0 · DuckDB 2.0.1 · demo mode (no GitHub API here)</span></div></div></div>
- <h2 style="font-size:19px;margin:22px 0 10px">Screenshots</h2><div class="row">${[['airflow-dag-success','Airflow DAG all green'],['airflow-dags-list','DAGs list'],['dashboard-overview','Dashboard overview'],['dashboard-scd-history','Dashboard SCD history']].map(([f,t])=>`<a class="btn" href="${img(f)}">${t} ↗</a>`).join('')}</div>`;
+ <h2 style="font-size:19px;margin:26px 0 12px">Added later: pandas, Snowflake and CI</h2>
+ <div class="kpis"><div class="kpi"><b>304</b><span>events profiled by pandas: 0 duplicates, 0 nulls</span></div><div class="kpi"><b>304</b><span>rows in Snowflake RAW and FCT_EVENTS</span></div><div class="kpi"><b>0</b><span>duplicates in Snowflake FCT_EVENTS</span></div><div class="kpi"><b>7</b><span>green GitHub Actions runs</span></div><div class="kpi"><b>3</b><span>defects logged (#5, #6, #7) and closed</span></div></div>
+ <div class="games" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="card"><h2 style="font-size:19px;margin-bottom:12px">Defects, fixes, pull requests</h2>
+  ${[['#5','Snowflake load duplicates rows on re-run','TRUNCATE before COPY INTO · PR #9'],['#6','Generated files appear in git status','.gitignore · PR #8'],['#7','pandas report should handle an empty warehouse','guard + regression test · PR #9']].map(([n,t,f])=>`<div class="jc" style="margin-bottom:8px"><h4><span>${n} ${t}</span><span class="pill ok">closed</span></h4><pre style="font-family:inherit">${f}</pre></div>`).join('')}</div>
+  <div class="card"><h2 style="font-size:19px;margin-bottom:12px">Re-run while updating this guide</h2><div class="console" style="height:auto;margin:0">CI steps on the current main:
+$ python -m pytest -q          <span class="c">2 passed</span>
+$ python scripts/seed_ci_db.py <span class="c">seeded 3 rows</span>
+$ dbt run   <span class="c">PASS=4</span>    $ dbt test  <span class="c">PASS=12</span>
+$ python analysis/pandas_report.py
+events=3 actors=2 repos=1   <span class="d">(the 3-row CI warehouse)</span>
+<span class="d">The Snowflake scripts need an account, so their numbers above come from your README and screenshots.</span></div></div></div>
+ <h2 style="font-size:19px;margin:22px 0 10px">Screenshots</h2><div class="row" style="flex-wrap:wrap">${[['airflow-dag-success','Airflow DAG all green'],['airflow-dags-list','DAGs list'],['dashboard-overview','Dashboard overview'],['dashboard-scd-history','Dashboard SCD history'],['dashboard-interactive','Dashboard, filtered'],['snowflake-raw-row-count-304','Snowflake RAW: 304'],['snowflake-fct-events-duplicates-0','Snowflake FCT_EVENTS: 0 duplicates'],['snowflake-top-actors','Snowflake top actors'],['snowflake-analytics-tables','Snowflake analytics tables'],['snowflake-query-history-success','Snowflake query history'],['github-actions-ci-green','GitHub Actions: CI green'],['github-issues-closed','Issues #5 #6 #7 closed'],['github-pull-requests-merged','Pull requests merged']].map(([f,t])=>`<a class="btn" href="${img(f)}">${t} ↗</a>`).join('')}</div>`;
 }
 function notesView(){
  $('#v-notes').innerHTML=`<h1>Review notes</h1><p class="lede">Found while reading and running the code. The pipeline works and all 12 tests pass; these are the gaps a reviewer could raise.</p>
@@ -289,7 +363,7 @@ function notesView(){
 }
 let curFile='ingest_events.py';
 function codeView(){
- $('#v-code').innerHTML=`<h1>Code</h1><p class="lede">The repository’s files exactly as they are at commit e38ac9f.</p><div class="ftabs">${Object.keys(FILES).map(f=>`<button data-f="${esc(f)}" class="${f===curFile?'on':''}">${esc(f.split('/').pop())}</button>`).join('')}</div><div class="card"><div style="font:600 13px JetBrains Mono,monospace;margin-bottom:8px">${esc(curFile)}</div>${codeHTML(curFile,null,true)}</div>`;
+ $('#v-code').innerHTML=`<h1>Code</h1><p class="lede">The repository’s files exactly as they are in this copy of the project.</p><div class="ftabs">${Object.keys(FILES).map(f=>`<button data-f="${esc(f)}" class="${f===curFile?'on':''}">${esc(f.split('/').pop())}</button>`).join('')}</div><div class="card"><div style="font:600 13px JetBrains Mono,monospace;margin-bottom:8px">${esc(curFile)}</div>${codeHTML(curFile,null,true)}</div>`;
  $('#v-code').querySelectorAll('.ftabs button').forEach(b=>b.onclick=()=>{curFile=b.dataset.f;codeView()});
 }
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Warehouse line</title>
-<meta name="claude:search" content="A playable, animated guide to the GitHub Activity Warehouse data pipeline. A night-time factory scene shows GitHub events flying from the API through an ingest machine into a DuckDB tank, a dbt factory, a snapshot vault, twelve test bulbs and a dashboard, driven by buttons and keyboard shortcuts. Learners complete missions, follow a single event through every stage, play drag-and-drop challenges and read the real code and review notes. Like an interactive simulator or a factory game for data engineering.">
+<meta name="claude:search" content="A playable, animated guide to the GitHub Activity Warehouse data pipeline. A night-time factory scene shows GitHub events flying from the API through an ingest machine into a DuckDB tank, a dbt factory, a snapshot vault, twelve test bulbs and a dashboard, plus a pandas report, a Snowflake copy and GitHub Actions CI with real defects to replay, driven by buttons and keyboard shortcuts. Learners complete missions, follow a single event through every stage, play drag-and-drop challenges and read the real code and review notes. Like an interactive simulator or a factory game for data engineering.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -59,6 +59,7 @@ nav a.on{background:var(--g4);color:var(--on-acc)}
 .cbtn.big small{color:var(--on-acc)}
 .cbtn.big .ic{background:var(--on-acc);color:var(--g4)}
 .cbtn[aria-disabled=true]{opacity:.5}
+.cbtn.on{border-color:var(--bad);background:var(--bad-soft)}
 .lower{display:grid;grid-template-columns:320px minmax(0,1fr) 430px;gap:14px;align-items:start}
 .mis{display:grid;gap:6px}
 .mi{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;font-size:13.5px;padding:8px 10px;border-radius:12px;background:var(--bg2);border:1px solid var(--edge)}
@@ -171,7 +172,7 @@ select.field,input.field{width:100%;min-height:44px;border-radius:12px;border:1p
 <header><div class="bar">
  <a class="brand" href="#play"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3" fill="var(--g1)"/><rect x="19" y="3" width="12" height="12" rx="3" fill="var(--g3)"/><rect x="3" y="19" width="12" height="12" rx="3" fill="var(--g4)"/><rect x="19" y="19" width="12" height="12" rx="3" fill="var(--acc)"/></svg><span>Warehouse Line<small>GitHub Activity Warehouse, playable</small></span></a>
  <nav aria-label="Sections"><a href="#play" id="n-play">Play</a><a href="#challenges" id="n-challenges">Challenges</a><a href="#proof" id="n-proof">Real results</a><a href="#notes" id="n-notes">Review notes</a><a href="#code" id="n-code">Code</a></nav>
- <div class="xp" title="Missions completed"><span><b id="xpn">0</b> / 9 missions</span><span class="track"><i id="xpbar"></i></span></div>
+ <div class="xp" title="Missions completed"><span><b id="xpn">0</b> / <span id="xpt">15</span> missions</span><span class="track"><i id="xpbar"></i></span></div>
 </div></header>
 
 <main>
@@ -179,7 +180,7 @@ select.field,input.field{width:100%;min-height:44px;border-radius:12px;border:1p
  <div class="card toolbar" id="controls" role="toolbar" aria-label="Pipeline controls"></div>
  <div class="stagewrap" id="stagewrap">
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <svg id="scene" viewBox="0 0 1600 760" role="img" aria-label="Animated pipeline: GitHub, ingest machine, DuckDB tank, dbt factory with three marts, snapshot vault, twelve test bulbs, dashboard, and the Airflow clock"></svg>
+  <svg id="scene" viewBox="0 0 1600 980" role="img" aria-label="Animated pipeline: GitHub, ingest machine, DuckDB tank, dbt factory with three marts, snapshot vault, twelve test bulbs, dashboard and the Airflow clock; below them GitHub Actions CI, the Snowflake copy, the pandas report and the defects board"></svg>
  </div>
  <div class="lower">
   <div class="card"><h3 style="margin-bottom:8px">Missions</h3><div class="mis" id="missions"></div></div>

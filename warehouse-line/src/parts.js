@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store={get(k,d){try{const v=localStorage.getItem('wl.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('wl.'+k,JSON.stringify(v))}catch(e){}}};
-const TASKC={ingest_events:'var(--acc)',dbt_run:'var(--blue)',dbt_snapshot:'var(--plum)',dbt_test:'var(--amber)',airflow:'var(--track)',dashboard:'var(--g4)'};
+const TASKC={ingest_events:'var(--acc)',dbt_run:'var(--blue)',dbt_snapshot:'var(--plum)',dbt_test:'var(--amber)',airflow:'var(--track)',dashboard:'var(--g4)',analysis:'var(--c5)',snowflake:'var(--c3)',ci:'var(--ink2)'};
 
 const ST=[
 {id:'ingest',n:'Ingest',tool:'Python · requests',task:'ingest_events',
@@ -76,7 +76,39 @@ const ST=[
  {t:'Read-only and schema-agnostic',p:'It connects with <code>read_only=True</code> and finds each mart with <code>information_schema</code>, wherever dbt put it.',e:'Look, don’t touch.',f:'dashboard.py',hl:[27,60]},
  {t:'One small cube of data',p:'A single query groups <code>fct_events</code> by event type, day, actor and repo with a count. That “cube”, plus <code>dim_repos</code> and the snapshot history, is embedded in the page as JSON (with <code>&lt;/</code> escaped).',e:'Pack the numbers once, then let the browser do the slicing.',f:'dashboard.py',hl:[61,93]},
  {t:'Filters, tooltips and a sortable table',p:'In the browser, the event-type chips filter everything: the animated KPI counters, events by type and by day (hover for a tooltip), and the top-actors table, which you can search and sort by clicking its headers. A button switches light and dark.',e:'Click a chip and every number on the page re-computes.',f:'dashboard.py',hl:[401,483]}],
- q:[{q:'fct_events stores “pullrequestreviewevent”, but the dashboard shows “Pull Request Review”. Why?',o:['GitHub sends both','stg_github_events lower-cases event_type; the page maps it to a friendly label','dashboard.py renames it in SQL'],a:1,w:'Staging applies lower(event_type); the dashboard’s JavaScript only changes the label it displays.'}]}
+ q:[{q:'fct_events stores “pullrequestreviewevent”, but the dashboard shows “Pull Request Review”. Why?',o:['GitHub sends both','stg_github_events lower-cases event_type; the page maps it to a friendly label','dashboard.py renames it in SQL'],a:1,w:'Staging applies lower(event_type); the dashboard’s JavaScript only changes the label it displays.'}]},
+{id:'analyse',n:'Analyse',tool:'Python · pandas',task:'analysis',
+ title:'Profile the marts with pandas',
+ why:'analysis/pandas_report.py reads fct_events from DuckDB into a pandas DataFrame and writes a short Markdown report: counts, duplicates, nulls, top event types and top actors.',
+ steps:[
+ {t:'Read the mart into pandas',p:'<code>load_events</code> opens the warehouse read-only, selects six columns from <code>fct_events</code> into a DataFrame and converts the timestamps.',e:'Pull the finished table into a spreadsheet-like object you can slice in Python.',f:'analysis/pandas_report.py',hl:[9,22]},
+ {t:'Profile the data',p:'<code>build_report</code> counts total events, distinct actors and repos, <b>duplicate event_ids</b> and <b>rows with any null</b>, then adds events by type, the top 10 actors, events by day and nulls per column.',e:'A health check: how many rows, any repeats, anything missing?',f:'analysis/pandas_report.py',hl:[30,54]},
+ {t:'Defect #7: an empty warehouse',p:'Issue #7 asked for a clear message instead of a failure when <code>fct_events</code> is empty. The fix is a guard at the top of <code>build_report</code>, locked in by a regression test. The guard covers an empty table: if dbt has not built <code>fct_events</code> at all, DuckDB still raises <code>Catalog Error: Table with name fct_events does not exist!</code>',e:'An empty table gets a friendly message; a missing table is still an error.',f:'analysis/pandas_report.py',hl:[30,32]},
+ {t:'The report file',p:'<code>main()</code> writes <code>reports/pandas_report.md</code> and prints a one-line summary. On the real run: <b>304</b> events, <b>36</b> actors, <b>1</b> repo, <b>0</b> duplicate event_ids and <b>0</b> rows with nulls. The top actor, <code>heartsavior</code>, has 57 events.',e:'One page you can read, diff and commit.',f:'analysis/pandas_report.py',hl:[56,61]}],
+ q:[{q:'Two events: one by “a”, one with a NULL actor_login. What does the report say?',o:['Distinct actors: 2, Rows with any null: 0','Distinct actors: 1, Rows with any null: 1','The report crashes'],a:1,w:'nunique() skips NULL, and isna().any(axis=1) counts the row that has one. (Checked by running the script.)'},
+    {q:'You run pandas_report.py on a fresh warehouse before dbt run. What happens?',o:['A “No events found” message','DuckDB Catalog Error: fct_events does not exist','An empty report file'],a:1,w:'The empty-table guard only helps when fct_events exists but has no rows. (Checked by running the script.)'}]},
+{id:'snowflake',n:'Snowflake',tool:'Cloud warehouse',task:'snowflake',
+ title:'Copy the warehouse to the cloud',
+ why:'Three small files move the raw events from DuckDB into Snowflake and rebuild the same marts there in SQL. Credentials come only from environment variables.',
+ steps:[
+ {t:'Export from DuckDB',p:'<code>export_events.py</code> runs one <code>COPY (SELECT …) TO … (HEADER)</code>, writes <code>data/raw_github_events.csv</code> ordered by <code>created_at</code>, and prints how many rows it exported.',e:'Dump the raw table to a CSV file, the universal hand-off format.',f:'snowflake/export_events.py',hl:[8,14]},
+ {t:'Create the Snowflake tables',p:'<code>setup.sql</code> creates the <code>GITHUB_WAREHOUSE</code> database, the <code>RAW</code> and <code>ANALYTICS</code> schemas and <code>RAW_GITHUB_EVENTS</code>. <code>EVENT_ID</code> is declared a PRIMARY KEY, but Snowflake records that without enforcing it, so unlike DuckDB it will not reject a duplicate for you.',e:'The same table in the cloud, minus the bouncer at the door.',f:'snowflake/setup.sql',hl:[1,13]},
+ {t:'PUT, then COPY INTO',p:'<code>load_to_snowflake.py</code> connects with <code>SNOWFLAKE_ACCOUNT</code>, <code>SNOWFLAKE_USER</code> and <code>SNOWFLAKE_PASSWORD</code> from the environment, <code>PUT</code>s the CSV into the table’s stage and runs <code>COPY INTO</code> with <code>ON_ERROR=\'CONTINUE\'</code>. It prints the copy result and the row count.',e:'Upload the file, then tell Snowflake to read it into the table.',f:'snowflake/load_to_snowflake.py',hl:[8,25]},
+ {t:'Defect #5: the duplicate load',p:'Issue #5 pointed out that <code>COPY INTO</code> only appends, so loading twice would duplicate the 304 events. The fix is one line, <code>TRUNCATE TABLE IF EXISTS RAW_GITHUB_EVENTS</code>, before the load: the table is emptied and refilled, so RAW always equals the latest export.',e:'Empty the shelf before restocking it, so a second delivery can’t double everything.',f:'snowflake/load_to_snowflake.py',hl:[16,16]},
+ {t:'Rebuild the marts in SQL',p:'The rest of <code>setup.sql</code> recreates the staging view and <code>FCT_EVENTS</code>, <code>DIM_ACTORS</code> and <code>DIM_REPOS</code> with <code>CREATE OR REPLACE</code>, using the same logic as the dbt models. In the real run <code>FCT_EVENTS</code> had <b>304</b> rows, <b>304</b> distinct event ids and <b>0</b> duplicates, and the top actor matched the pandas report (heartsavior, 57).',e:'The cloud copy answers the same questions as the local one.',f:'snowflake/setup.sql',hl:[14,32]}],
+ q:[{q:'With the fix in place, you run load_to_snowflake.py twice in a row. How many rows are in RAW_GITHUB_EVENTS?',o:['Double: 608','The same 304 as after one run','0'],a:1,w:'TRUNCATE empties the table at the start of every run, so the table always equals the latest export.'},
+    {q:'DuckDB rejects a duplicate event_id. Why might Snowflake accept one?',o:['Snowflake tables have no ids','Snowflake records PRIMARY KEY constraints but does not enforce them','The CSV has no header row'],a:1,w:'In Snowflake a PRIMARY KEY is informational, so the pipeline itself has to prevent duplicates.'}]},
+{id:'protect',n:'Protect',tool:'GitHub Actions · Issues',task:'ci',
+ title:'Catch regressions before they merge',
+ why:'A GitHub Actions workflow re-runs the tests and the dbt project on every pull request and every push to main. Real defects were logged as issues and fixed through pull requests.',
+ steps:[
+ {t:'When CI runs',p:'<code>ci.yml</code> is named “CI Regression Tests” and triggers on <code>pull_request</code> and on <code>push</code> to <code>main</code>.',e:'Every change is checked, before and after it lands.',f:'.github/workflows/ci.yml',hl:[1,5]},
+ {t:'The checks, in order',p:'On <code>ubuntu-latest</code> with Python 3.12: install <code>pandas duckdb pytest dbt-duckdb</code>, run <code>python -m pytest -q</code>, seed a warehouse, <code>dbt run</code>, then <code>dbt test</code>. If a step fails, the job stops there. Re-running these steps on the current code gives: 2 tests passed, 3 rows seeded, 4 models built, PASS=12.',e:'Test the Python, build the models, test the data: a mini version of the pipeline.',f:'.github/workflows/ci.yml',hl:[10,25]},
+ {t:'Why seed a tiny warehouse?',p:'<code>data/</code> is git-ignored, so a fresh CI machine has no warehouse. <code>seed_ci_db.py</code> creates <code>raw_github_events</code> with 3 events so dbt has something to build and test.',e:'CI starts from nothing, so it brings its own tiny sample data.',f:'scripts/seed_ci_db.py',hl:[1,20]},
+ {t:'Defects: issue, fix, pull request',p:'Three real defects were logged as GitHub Issues: <b>#5</b> the Snowflake load duplicates rows on re-run, <b>#6</b> generated files show up in git status, <b>#7</b> the pandas report on an empty warehouse. They were fixed in pull requests <b>#8</b> (<code>.gitignore</code>, closes #6) and <b>#9</b> (closes #5 and #7), with CI checks before merge. The Actions page shows 7 green runs.',e:'Write the bug down, fix it in a branch, let CI vouch for the fix.',f:'.gitignore',hl:[9,14]},
+ {t:'A regression test locks the fix',p:'<code>test_report_handles_empty_warehouse</code> builds an empty DataFrame and asserts the report says “No events found”. If someone removes the guard, this test fails in CI and the pull request shows a red ✕.',e:'The fix comes with an alarm that rings if the bug ever returns.',f:'tests/test_pandas_report.py',hl:[17,19]}],
+ q:[{q:'Which of these does the CI workflow NOT run?',o:['pytest','dbt run on a seeded warehouse','dbt snapshot and the Airflow DAG','dbt test'],a:2,w:'ci.yml runs pytest, the seed script, dbt run and dbt test. Snapshots and the Airflow DAG are not part of it.'},
+    {q:'Why does CI need scripts/seed_ci_db.py?',o:['To download real GitHub events','data/ is git-ignored, so a fresh CI machine has no warehouse for dbt to build on','To start Airflow'],a:1,w:'The warehouse file is never committed, so CI creates a 3-row one.'}]}
 ];
 
 const NOTES=[
@@ -84,7 +116,12 @@ const NOTES=[
  ['Low','var(--amber)','The README mentions accepted-values tests that do not exist',`The README lists “unique, not_null, accepted values, relationships”, but <code>schema.yml</code> has 4 unique, 6 not_null and 2 relationships tests, and no accepted_values.`,'Update the README, or add an <code>accepted_values</code> test on <code>event_type</code>.','analytics/models/schema.yml',[1,34]],
  ['Low','var(--amber)','Event types are lower-cased in the warehouse',`<code>stg_github_events</code> applies <code>lower(event_type)</code>, so the warehouse stores <code>pullrequestreviewevent</code> while the README tables use GitHub’s <code>PullRequestReviewEvent</code>. The new dashboard shows friendly labels, but anyone querying the marts sees lower case.`,'Keep the original case in staging, or document that event types are lower-cased.','analytics/models/staging/stg_github_events.sql',[1,10]],
  ['Low','var(--amber)','load_events says it returns int but returns two values',`The signature is <code>-&gt; int</code>, but it returns <code>after - before, after</code>, which <code>main()</code> unpacks as <code>inserted, total</code>.`,'Change the annotation to <code>-&gt; tuple[int, int]</code>.','ingest_events.py',[83,111]],
- ['Tidy','var(--mute)','A compiled .pyc file is committed',`<code>dags/__pycache__/github_warehouse_dag.cpython-312.pyc</code> is in git, and <code>.gitignore</code> does not cover <code>__pycache__/</code>. <code>analytics/.user.yml</code> (dbt’s anonymous user id) is committed too.`,'Add <code>__pycache__/</code> and <code>analytics/.user.yml</code> to <code>.gitignore</code> and remove them from git.',null,null]
+ ['Low','var(--amber)','The pandas report still crashes if dbt has not run',`The empty-warehouse guard (issue #7) only covers a <code>fct_events</code> table that exists but has no rows. If dbt has not created it, <code>load_events</code> raises <code>Catalog Error: Table with name fct_events does not exist!</code>, even though the friendly message says “Run ingestion and dbt first”. Checked by running the script.`,'Catch the DuckDB error in <code>load_events</code> (or check <code>information_schema</code>) and return an empty DataFrame, so the same friendly message appears.','analysis/pandas_report.py',[9,22]],
+ ['Low','var(--amber)','COPY INTO with ON_ERROR=\'CONTINUE\' can skip rows quietly',`<code>load_to_snowflake.py</code> prints the COPY result and the final row count but never compares it with the number of exported rows, so a skipped row would only be noticed by eye.`,'Pass the exported count along (or re-count the CSV) and fail if the Snowflake count differs.','snowflake/load_to_snowflake.py',[18,25]],
+ ['Low','var(--amber)','The marts exist twice: in dbt and in setup.sql',`<code>setup.sql</code> re-implements the staging view and the three marts in Snowflake SQL, and the dbt tests do not run against that copy. A change to one can drift from the other. The TRUNCATE fix is also a full reload, which is fine at 304 rows; the issue’s other option, a MERGE on <code>EVENT_ID</code>, scales better.`,'Add a <code>dbt-snowflake</code> target so the same models and tests run there, or add a check that compares row counts.','snowflake/setup.sql',[14,30]],
+ ['Low','var(--amber)','CI does not run dbt snapshot, ingestion or the DAG',`<code>ci.yml</code> runs pytest, the seeded <code>dbt run</code> and <code>dbt test</code>. The snapshot, <code>ingest_events.py</code> and the Airflow DAG are not exercised, and the 3-row seed means the tests never see real data.`,'Add <code>dbt snapshot</code> to the workflow and a small pytest for <code>load_events</code> that inserts the same events twice and expects no new rows.','.github/workflows/ci.yml',[14,25]],
+ ['Tidy','var(--mute)','Ignored files that are still tracked',`<code>.gitignore</code> now lists <code>__pycache__/</code> and <code>*.pyc</code>, but <code>dags/__pycache__/github_warehouse_dag.cpython-312.pyc</code> was committed earlier, and ignoring a file does not untrack it. <code>analytics/.user.yml</code> (dbt’s anonymous user id) is tracked too.`,'Run <code>git rm --cached</code> on both and add <code>analytics/.user.yml</code> to <code>.gitignore</code>.',null,null],
+ ['Tidy','var(--mute)','The install line misses two packages',`The README’s <code>pip install requests pandas duckdb dbt-duckdb python-dotenv</code> has neither <code>pytest</code> (the tests and CI need it) nor <code>snowflake-connector-python</code> (<code>load_to_snowflake.py</code> fails with <code>ModuleNotFoundError</code> without it).`,'Add both to the install line, or add a <code>requirements.txt</code>.',null,null]
 ];
 let R=Math.floor(1337);const rnd=()=>{R=(R*1103515245+12345)%2147483648;return R/2147483648};
 const TYPES=[['PullRequestReviewEvent',100],['PullRequestReviewCommentEvent',84],['IssueCommentEvent',52],['PullRequestEvent',52],['PushEvent',9],['ForkEvent',2],['WatchEvent',1]];
@@ -101,7 +138,7 @@ function makeFeed(){
 }
 let S;
 function resetSim(){
- S={feed:makeFeed(),state:{},raw:new Map(),rawV:0,martV:-1,marts:null,snap:[],tests:null,dag:null,clock:Date.UTC(2026,11,18,14,20),log:[],lastIns:null,added:0,bad:false,busy:false};
+ S={feed:makeFeed(),state:{},raw:new Map(),rawV:0,martV:-1,marts:null,snap:[],tests:null,dag:null,clock:Date.UTC(2026,11,18,14,20),log:[],lastIns:null,added:0,bad:false,busy:false,pd:null,sf:{rows:[],loads:0,marts:null,setup:false},ci:null,def5:false,def7:false};
  log('d','# Sample feed: 300 events on apache/spark, shaped like the real 18 Dec run. Nothing has run yet.');
 }
 const fmt=t=>new Date(t).toISOString().slice(0,16).replace('T',' ');
@@ -168,6 +205,65 @@ function badEvent(){
  log('w','# An event with no actor login appeared on GitHub. ingest_events.py will store NULL in actor_login.');
 }
 function lostState(){S.state={};log('w','$ rm data/state.json   # the checkpoint and ETag are gone; the next run fetches all 300 again')}
+/* ---------- beyond the DAG: pandas report, Snowflake copy, CI ---------- */
+function pandasReport(){
+ tick(1);log('c','$ python analysis/pandas_report.py');
+ if(!S.marts){S.pd={ok:false,err:true};log('e','_duckdb.CatalogException: Catalog Error: Table with name fct_events does not exist!');log('d','# The “No events found” message only covers an empty fct_events table. Run ingest and dbt first.');return false}
+ const f=S.marts.fct,ids=new Set(f.map(r=>r.event_id));
+ const nulls=f.filter(r=>[r.event_id,r.event_type,r.repo_name,r.actor_login,r.event_at,r.event_date].some(v=>v==null)).length;
+ const cnt=new Map();f.forEach(r=>{if(r.actor_login!=null)cnt.set(r.actor_login,(cnt.get(r.actor_login)||0)+1)});
+ const top=[...cnt].sort((a,b)=>b[1]-a[1]).slice(0,6);
+ const actors=cnt.size,repos=new Set(f.map(r=>r.repo_name)).size;
+ S.pd={ok:true,total:f.length,actors,repos,dupes:f.length-ids.size,nulls,top};
+ log('',`events=${f.length} actors=${actors} repos=${repos}`);log('','wrote reports/pandas_report.md');
+ if(nulls)log('w',`# Rows with any null: ${nulls}. The NULL actor is not counted in Distinct actors.`);
+ return true;
+}
+function sfMarts(rows){
+ const ids=new Set(rows.map(r=>r.id)),cnt=new Map();
+ rows.forEach(r=>cnt.set(r.actor,(cnt.get(r.actor)||0)+1));
+ const top=[...cnt].filter(x=>x[0]!=null).sort((a,b)=>b[1]-a[1])[0]||['–',0];
+ return{fct:rows.length,distinct:ids.size,dupes:rows.length-ids.size,actors:cnt.size,top};
+}
+function snowflakeCopy(){
+ tick(1);log('c','$ python snowflake/export_events.py');
+ if(!S.raw.size){log('e','_duckdb.CatalogException: Catalog Error: Table with name raw_github_events does not exist!');return false}
+ const rows=[...S.raw.values()].sort((a,b)=>a.at-b.at),sf=S.sf;
+ log('',`exported ${rows.length} rows to data/raw_github_events.csv`);
+ if(!sf.setup){log('d','-- first time only: snowflake/setup.sql creates GITHUB_WAREHOUSE, the RAW and ANALYTICS schemas and RAW_GITHUB_EVENTS');sf.setup=true}
+ log('c','$ python snowflake/load_to_snowflake.py');
+ if(S.def5)log('w','# defect #5 replay: the TRUNCATE line is missing, so COPY INTO appends to the rows already there');
+ else{log('d','TRUNCATE TABLE IF EXISTS RAW_GITHUB_EVENTS');sf.rows=[]}
+ log('d','PUT file://data/raw_github_events.csv @%RAW_GITHUB_EVENTS AUTO_COMPRESS=TRUE OVERWRITE=TRUE');
+ sf.rows=sf.rows.concat(rows.map(r=>({id:r.id,actor:r.actor==null?null:r.actor.toLowerCase()})));sf.loads++;
+ log('',`[('raw_github_events.csv.gz', 'LOADED', ${rows.length}, ${rows.length}, 1, 0, ...)]`);
+ log('',`raw rows in Snowflake: ${sf.rows.length}`);
+ log('c','-- snowflake/setup.sql: CREATE OR REPLACE the staging view, FCT_EVENTS, DIM_ACTORS and DIM_REPOS');
+ const m=sf.marts=sfMarts(sf.rows);
+ log('',`FCT_EVENTS: ${m.fct} rows, ${m.distinct} distinct event ids, ${m.dupes} duplicates`);
+ if(m.dupes)log('e','# Duplicates. Snowflake records the PRIMARY KEY but does not enforce it, so nothing stopped them.');
+ log('',`DIM_ACTORS top actor: ${m.top[0]} (${m.top[1]} events)`);
+ return true;
+}
+function ciRun(){
+ tick(2);const bad=S.def7,n=(S.ci?S.ci.n:0)+1;
+ log('c','# Pull request opened → GitHub Actions: CI Regression Tests');
+ log('d','actions/checkout@v4 · actions/setup-python@v5 (3.12) · pip install pandas duckdb pytest dbt-duckdb');
+ if(bad)log('w','# defect #7 replay: this pull request removes the empty-DataFrame guard from build_report');
+ const steps=['pass','pass','pass','pass'];
+ log('c','$ python -m pytest -q');
+ if(bad){steps[0]='fail';log('e','.F                                                                       [100%]');log('e','FAILED tests/test_pandas_report.py::test_report_handles_empty_warehouse');log('e','1 failed, 1 passed');steps[1]=steps[2]=steps[3]='skipped'}
+ else{log('','..                                                                       [100%]');log('','2 passed')}
+ const rest=[['python scripts/seed_ci_db.py','seeded 3 rows'],['dbt run --profiles-dir .','Done. PASS=4 WARN=0 ERROR=0 SKIP=0 TOTAL=4'],['dbt test --profiles-dir .','Done. PASS=12 WARN=0 ERROR=0 SKIP=0 TOTAL=12']];
+ rest.forEach(([c,o],i)=>{if(steps[i+1]==='skipped')log('d',`- ${c}   (skipped: an earlier step failed)`);else{log('c','$ '+c);log('',o)}});
+ const ok=!bad;S.ci={ok,steps,n};
+ log(ok?'c':'e',ok?'✓ All checks passed: safe to merge.':'✕ CI failed: fix it before merging.');
+ return ok;
+}
+function toggleDef(k){
+ if(k==='def5'){S.def5=!S.def5;log('d',S.def5?'# Defect #5 replay ON: the next Snowflake load will skip the TRUNCATE.':'# Defect #5 replay OFF: the load starts with TRUNCATE again.')}
+ else{S.def7=!S.def7;log('d',S.def7?'# Defect #7 replay ON: the next pull request will break the empty-warehouse guard.':'# Defect #7 replay OFF: the guard is back in place.')}
+}
 async function runDag(){
  if(S.busy)return;S.busy=true;const tasks=['ingest_events','dbt_run','dbt_snapshot','dbt_test'],fn=[ingest,dbtRun,dbtSnapshot,dbtTest];
  S.dag=tasks.map(t=>({t,s:'queued'}));log('c',`# Airflow: DAG github_activity_warehouse, run for ${fmt(S.clock).slice(0,10)}`);draw();
