@@ -5,3 +5,7 @@ data/
 .DS_Store
 analytics/target/
 analytics/logs/
+
+__pycache__/
+*.pyc
+*.zip

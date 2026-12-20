@@ -1,0 +1,25 @@
+name: CI Regression Tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install pandas duckdb pytest dbt-duckdb
+      - name: Run pytest regression tests
+        run: python -m pytest -q
+      - name: Seed CI warehouse
+        run: python scripts/seed_ci_db.py
+      - name: Run dbt models
+        working-directory: analytics
+        run: dbt run --profiles-dir .
+      - name: Run dbt data-quality tests
+        working-directory: analytics
+        run: dbt test --profiles-dir .
