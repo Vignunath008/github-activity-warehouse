@@ -9,3 +9,6 @@ analytics/logs/
 __pycache__/
 *.pyc
 *.zip
+
+dashboard.html
+step3-guide.md
