@@ -205,16 +205,6 @@ github-activity-warehouse/
 └── .gitignore
 ```
 
-## What I learned / interview highlights
-
-- **Incremental ingestion:** ETags let the API answer "nothing new" cheaply, and a last-event-id checkpoint means each run only pulls events newer than the last successful load. If a run fails, the checkpoint doesn't move, so the next run retries safely.
-- **Idempotency is a design choice, not luck:** a natural primary key (`event_id`) plus `INSERT OR IGNORE` makes the whole pipeline safe to re-run — proven by 300 inserted, then 0.
-- **Raw first, clean in dbt:** events land as-is; staging cleans, marts model. That separation makes debugging and reprocessing easy.
-- **SCD Type 2 with dbt snapshots:** check strategy on changing attributes, with `dbt_valid_from`/`dbt_valid_to` giving a full audit history (300 events/35 actors → 304/36).
-- **Tests as a pipeline gate:** 12 dbt tests run as the last Airflow task, so bad data fails the DAG instead of silently reaching the dashboard.
-- **Orchestration with dependencies:** the Airflow DAG chains ingest → dbt run → snapshot → test, so a failure stops downstream steps; Docker Compose makes the setup reproducible on any machine.
-- **Secrets hygiene:** the GitHub token lives only in a git-ignored `.env` and reaches the Airflow container via Compose interpolation.
-
 ## Snowflake, pandas, CI and defect logging
 
 - **pandas analysis:** `analysis/pandas_report.py` profiles the warehouse with pandas and writes `reports/pandas_report.md` — 304 events, 36 actors, 1 repo, 0 duplicate event_ids and 0 rows with nulls in the verified run.
