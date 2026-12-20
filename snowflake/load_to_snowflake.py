@@ -13,6 +13,7 @@ conn = snowflake.connector.connect(
     database="GITHUB_WAREHOUSE", schema="RAW",
 )
 cur = conn.cursor()
+cur.execute("TRUNCATE TABLE IF EXISTS RAW_GITHUB_EVENTS")
 cur.execute("PUT file://%s @%s AUTO_COMPRESS=TRUE OVERWRITE=TRUE" % (csv_path, "%RAW_GITHUB_EVENTS"))
 cur.execute("""
 COPY INTO RAW_GITHUB_EVENTS FROM @%RAW_GITHUB_EVENTS

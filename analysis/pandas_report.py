@@ -28,6 +28,8 @@ def md_table(df: pd.DataFrame) -> str:
     return "\n".join(rows)
 
 def build_report(df: pd.DataFrame) -> str:
+    if df.empty:
+        return "# GitHub Activity — pandas Analysis Report\n\nNo events found. Run ingestion and dbt first.\n"
     total = len(df)
     duplicates = int(df["event_id"].duplicated().sum())
     nulls = df.isna().sum()
