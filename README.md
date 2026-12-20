@@ -215,11 +215,6 @@ github-activity-warehouse/
 - **Orchestration with dependencies:** the Airflow DAG chains ingest → dbt run → snapshot → test, so a failure stops downstream steps; Docker Compose makes the setup reproducible on any machine.
 - **Secrets hygiene:** the GitHub token lives only in a git-ignored `.env` and reaches the Airflow container via Compose interpolation.
 
-## Author
-
-Vignu Natha Reddy Siripireddy — B.Tech Computer Science Engineering (Data Science), Vidya Jyothi Institute of Technology, Hyderabad.
-GitHub: https://github.com/Vignunath008
-
 ## Snowflake, pandas, CI and defect logging
 
 - **pandas analysis:** `analysis/pandas_report.py` profiles the warehouse with pandas and writes `reports/pandas_report.md` — 304 events, 36 actors, 1 repo, 0 duplicate event_ids and 0 rows with nulls in the verified run.
@@ -246,3 +241,8 @@ GitHub: https://github.com/Vignunath008
 ![Snowflake analytics tables](images/snowflake-analytics-tables.png)
 
 ![Snowflake query history — success](images/snowflake-query-history-success.png)
+
+## Author
+
+Vignu Natha Reddy Siripireddy — B.Tech Computer Science Engineering (Data Science), Vidya Jyothi Institute of Technology, Hyderabad.
+GitHub: https://github.com/Vignunath008
