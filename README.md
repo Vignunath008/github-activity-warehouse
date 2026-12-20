@@ -219,3 +219,10 @@ github-activity-warehouse/
 
 Vignu Natha Reddy Siripireddy — B.Tech Computer Science Engineering (Data Science), Vidya Jyothi Institute of Technology, Hyderabad.
 GitHub: https://github.com/Vignunath008
+
+## Snowflake, pandas, CI and defect logging
+
+- **pandas analysis:** `analysis/pandas_report.py` profiles the warehouse with pandas and writes `reports/pandas_report.md` — 304 events, 36 actors, 1 repo, 0 duplicate event_ids and 0 rows with nulls in the verified run.
+- **Snowflake:** `snowflake/export_events.py` exports raw events from DuckDB; 304 rows were loaded into Snowflake `GITHUB_WAREHOUSE.RAW.RAW_GITHUB_EVENTS`, and `snowflake/setup.sql` builds `ANALYTICS.FCT_EVENTS`, `DIM_ACTORS` and `DIM_REPOS`. Top actor in Snowflake matched the pandas report: heartsavior, 57 events.
+- **Regression testing in CI:** `.github/workflows/ci.yml` runs on every pull request and push to `main`: pytest, a seeded CI warehouse, `dbt run`, and `dbt test`.
+- **Defect logging:** real defects were logged as GitHub Issues #5 (Snowflake duplicate load on re-run), #6 (generated files in git status) and #7 (pandas report on empty warehouse), then fixed through pull requests #8 and #9 with CI checks before merge.
