@@ -70,7 +70,7 @@ def build(con: duckdb.DuckDBPyConnection) -> dict[str, pd.DataFrame]:
     fct["event_name"] = names.map(lambda x: x[0])
     fct["event_category"] = names.map(lambda x: x[1])
     fct["event_at"] = pd.to_datetime(fct.event_at)
-    fct["event_date"] = pd.to_datetime(fct.event_date).dt.date
+    fct["event_date"] = pd.to_datetime(fct.event_date)
     fct["event_hour"] = fct.event_at.dt.hour
     fct["is_bot"] = fct.actor_login.str.endswith("[bot]")
 
@@ -94,7 +94,7 @@ def build(con: duckdb.DuckDBPyConnection) -> dict[str, pd.DataFrame]:
 
     dates = pd.date_range(fct.event_at.min().normalize(), fct.event_at.max().normalize(), freq="D")
     dim_date = pd.DataFrame({
-        "date": dates.date,
+        "date": dates,
         "year": dates.year,
         "month": dates.month,
         "month_name": dates.strftime("%b"),
@@ -118,8 +118,12 @@ def main() -> None:
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for name, df in tables.items():
-        df.to_csv(OUT_DIR / f"{name}.csv", index=False)
-    with pd.ExcelWriter(OUT_DIR / "github_activity_bi.xlsx") as xl:
+        df.to_csv(OUT_DIR / f"{name}.csv", index=False, date_format="%Y-%m-%d %H:%M:%S")
+    with pd.ExcelWriter(
+        OUT_DIR / "github_activity_bi.xlsx",
+        date_format="yyyy-mm-dd",
+        datetime_format="yyyy-mm-dd hh:mm:ss",
+    ) as xl:
         for name, df in tables.items():
             df.to_excel(xl, sheet_name=name, index=False)
 

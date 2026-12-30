@@ -1,305 +1,305 @@
 event_id,event_date,event_at,event_hour,repo_name,actor_login,event_name,event_category,action,pr_or_issue_number,review_state,label_name,code_area,file_path
-30521096514,2026-12-17,2026-12-17 06:25:04,6,apache/spark,heartsavior,Push,Code changes,,,,,,
-30542084545,2026-12-17,2026-12-17 09:18:40,9,apache/spark,cloud-fan,Push,Code changes,,,,,,
-30525833581,2026-12-17,2026-12-17 14:09:12,14,apache/spark,heartsavior,Push,Code changes,,,,,,
-23953545353,2026-12-17,2026-12-17 16:08:33,16,apache/spark,cloud-fan,Pull request,Pull requests,closed,61597.0,,,,
-23933674380,2026-12-17,2026-12-17 18:30:39,18,apache/spark,savicstefan,PR review comment,Code review,created,61613.0,,,common/variant,common/variant/src/main/java/org/apache/spark/types/variant/Variant.java
-23934331269,2026-12-17,2026-12-17 18:39:06,18,apache/spark,dejankrak-db,PR review comment,Code review,created,61436.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/CheckAnalysis.scala
-23967502343,2026-12-17,2026-12-17 19:10:41,19,apache/spark,uros-b,Pull request,Pull requests,closed,61352.0,,,,
-23938622735,2026-12-17,2026-12-17 19:26:20,19,apache/spark,mzhang181,PR review comment,Code review,created,61554.0,,,sql/core,sql/core/src/main/scala/org/apache/spark/sql/catalyst/analysis/ResolveMetricView.scala
-23945439310,2026-12-17,2026-12-17 20:25:40,20,apache/spark,dtenedor,PR review comment,Code review,created,61213.0,,,sql/api,sql/api/src/main/scala/org/apache/spark/sql/types/Metadata.scala
-23945758398,2026-12-17,2026-12-17 20:28:41,20,apache/spark,dtenedor,PR review comment,Code review,created,61213.0,,,sql/api,sql/api/src/main/scala/org/apache/spark/sql/types/StructType.scala
-23947524799,2026-12-17,2026-12-17 20:42:58,20,apache/spark,bojana-db,PR review comment,Code review,created,61613.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/types/PhysicalDataType.scala
-23953934871,2026-12-17,2026-12-17 21:35:58,21,apache/spark,metanil,PR review comment,Code review,created,60747.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/plans/physical/partitioning.scala
-23954170141,2026-12-17,2026-12-17 21:37:35,21,apache/spark,metanil,PR review comment,Code review,created,60747.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/TransformExpression.scala
-23954186134,2026-12-17,2026-12-17 21:37:45,21,apache/spark,metanil,PR review comment,Code review,created,60747.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/plans/physical/partitioning.scala
-23956884335,2026-12-17,2026-12-17 21:58:51,21,apache/spark,srielau,PR review comment,Code review,created,61213.0,,,sql/api,sql/api/src/main/scala/org/apache/spark/sql/types/Metadata.scala
-23956891098,2026-12-17,2026-12-17 21:58:54,21,apache/spark,srielau,PR review comment,Code review,created,61213.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/Analyzer.scala
-30545700565,2026-12-17,2026-12-17 22:09:34,22,apache/spark,szehon-ho,Push,Code changes,,,,,,
-30535315831,2026-12-17,2026-12-17 22:46:14,22,apache/spark,asf-gitbox-commits,Push,Code changes,,,,,,
-23964210135,2026-12-17,2026-12-17 22:57:53,22,apache/spark,holdenk,PR review comment,Code review,created,61040.0,,,sql/core,sql/core/src/main/scala/org/apache/spark/sql/execution/datasources/orc/OrcFilters.scala
-23966400512,2026-12-17,2026-12-17 23:19:41,23,apache/spark,dtenedor,PR review comment,Code review,created,61213.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/namedExpressions.scala
-23968493415,2026-12-17,2026-12-17 23:41:36,23,apache/spark,srielau,PR review comment,Code review,created,61213.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/namedExpressions.scala
-23969810438,2026-12-17,2026-12-17 23:58:32,23,apache/spark,holdenk,PR review comment,Code review,created,61014.0,,,python/pyspark,python/pyspark/sql/transpile.py
-23971985332,2026-12-18,2026-12-18 00:24:13,0,apache/spark,dejankrak-db,PR review comment,Code review,created,61384.0,,,python/pyspark,python/pyspark/pandas/tests/test_internal.py
-30538697822,2026-12-18,2026-12-18 01:59:10,1,apache/spark,ulysses-you,Push,Code changes,,,,,,
-30539828035,2026-12-18,2026-12-18 02:10:51,2,apache/spark,heartsavior,Push,Code changes,,,,,,
-30546485790,2026-12-18,2026-12-18 02:35:43,2,apache/spark,ulysses-you,Push,Code changes,,,,,,
-30547998547,2026-12-18,2026-12-18 02:48:49,2,apache/spark,ulysses-you,Push,Code changes,,,,,,
-23942632178,2026-12-18,2026-12-18 03:37:41,3,apache/spark,cloud-fan,Pull request,Pull requests,closed,59523.0,,,,
-23930881312,2026-12-18,2026-12-18 05:46:07,5,apache/spark,linhongliu-db,PR review comment,Code review,created,61511.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/Cast.scala
-23930881247,2026-12-18,2026-12-18 05:46:08,5,apache/spark,linhongliu-db,PR review,Code review,created,61511.0,commented,,,
-23930883161,2026-12-18,2026-12-18 05:46:09,5,apache/spark,linhongliu-db,PR review comment,Code review,created,61511.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/Cast.scala
-23930884254,2026-12-18,2026-12-18 05:46:10,5,apache/spark,linhongliu-db,PR review comment,Code review,created,61511.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/Cast.scala
-23930882950,2026-12-18,2026-12-18 05:46:10,5,apache/spark,linhongliu-db,PR review,Code review,created,61511.0,commented,,,
-23930884258,2026-12-18,2026-12-18 05:46:11,5,apache/spark,linhongliu-db,PR review,Code review,created,61511.0,commented,,,
-23930885865,2026-12-18,2026-12-18 05:46:11,5,apache/spark,linhongliu-db,PR review comment,Code review,created,61511.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/Cast.scala
-23930887507,2026-12-18,2026-12-18 05:46:12,5,apache/spark,linhongliu-db,PR review comment,Code review,created,61511.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/Cast.scala
-23930885811,2026-12-18,2026-12-18 05:46:12,5,apache/spark,linhongliu-db,PR review,Code review,created,61511.0,commented,,,
-23930887257,2026-12-18,2026-12-18 05:46:13,5,apache/spark,linhongliu-db,PR review,Code review,created,61511.0,commented,,,
-23930888983,2026-12-18,2026-12-18 05:46:14,5,apache/spark,linhongliu-db,PR review comment,Code review,created,61511.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/util/ArrayBasedMapBuilder.scala
-23930888752,2026-12-18,2026-12-18 05:46:14,5,apache/spark,linhongliu-db,PR review,Code review,created,61511.0,commented,,,
-23930890491,2026-12-18,2026-12-18 05:46:15,5,apache/spark,linhongliu-db,PR review comment,Code review,created,61511.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/internal/SQLConf.scala
-23930892104,2026-12-18,2026-12-18 05:46:16,5,apache/spark,linhongliu-db,PR review comment,Code review,created,61511.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/Cast.scala
-23930890393,2026-12-18,2026-12-18 05:46:16,5,apache/spark,linhongliu-db,PR review,Code review,created,61511.0,commented,,,
-23930892010,2026-12-18,2026-12-18 05:46:17,5,apache/spark,linhongliu-db,PR review,Code review,created,61511.0,commented,,,
-23930893544,2026-12-18,2026-12-18 05:46:17,5,apache/spark,linhongliu-db,PR review comment,Code review,created,61511.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/Cast.scala
-23930893284,2026-12-18,2026-12-18 05:46:18,5,apache/spark,linhongliu-db,PR review,Code review,created,61511.0,commented,,,
-23930894713,2026-12-18,2026-12-18 05:46:19,5,apache/spark,linhongliu-db,PR review,Code review,created,61511.0,commented,,,
-23930894823,2026-12-18,2026-12-18 05:46:19,5,apache/spark,linhongliu-db,PR review comment,Code review,created,61511.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/Cast.scala
-23931172073,2026-12-18,2026-12-18 05:50:03,5,apache/spark,linhongliu-db,PR review comment,Code review,created,61509.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/Analyzer.scala
-23931172407,2026-12-18,2026-12-18 05:50:04,5,apache/spark,linhongliu-db,PR review comment,Code review,created,61509.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/unresolved.scala
-23931175214,2026-12-18,2026-12-18 05:50:06,5,apache/spark,linhongliu-db,PR review comment,Code review,created,61509.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/Analyzer.scala
-23931175731,2026-12-18,2026-12-18 05:50:07,5,apache/spark,linhongliu-db,PR review comment,Code review,created,61509.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/Analyzer.scala
-23931166003,2026-12-18,2026-12-18 05:50:12,5,apache/spark,linhongliu-db,PR review,Code review,created,61509.0,commented,,,
-23931164362,2026-12-18,2026-12-18 05:50:12,5,apache/spark,linhongliu-db,PR review,Code review,created,61509.0,commented,,,
-23931167141,2026-12-18,2026-12-18 05:50:13,5,apache/spark,linhongliu-db,PR review,Code review,created,61509.0,commented,,,
-23931166540,2026-12-18,2026-12-18 05:50:13,5,apache/spark,linhongliu-db,PR review,Code review,created,61509.0,commented,,,
-23931189989,2026-12-18,2026-12-18 05:50:27,5,apache/spark,linhongliu-db,Issue / PR comment,Discussion,created,61509.0,,,,
-23931892854,2026-12-18,2026-12-18 06:00:18,6,apache/spark,luciferyang,Issue / PR comment,Discussion,created,61118.0,,,,
-23931896853,2026-12-18,2026-12-18 06:00:21,6,apache/spark,luciferyang,Issue / PR comment,Discussion,created,60869.0,,,,
-23932280021,2026-12-18,2026-12-18 06:05:28,6,apache/spark,linhongliu-db,PR review comment,Code review,created,61503.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/ColumnResolutionHelper.scala
-23932280996,2026-12-18,2026-12-18 06:05:29,6,apache/spark,linhongliu-db,PR review comment,Code review,created,61503.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/ColumnResolutionHelper.scala
-23932279827,2026-12-18,2026-12-18 06:05:29,6,apache/spark,linhongliu-db,PR review,Code review,created,61503.0,commented,,,
-23932282445,2026-12-18,2026-12-18 06:05:30,6,apache/spark,linhongliu-db,PR review comment,Code review,created,61503.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/ColumnResolutionHelper.scala
-23932280903,2026-12-18,2026-12-18 06:05:30,6,apache/spark,linhongliu-db,PR review,Code review,created,61503.0,commented,,,
-23932284151,2026-12-18,2026-12-18 06:05:31,6,apache/spark,linhongliu-db,PR review comment,Code review,created,61503.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/resolver/ExpressionResolver.scala
-23932282359,2026-12-18,2026-12-18 06:05:31,6,apache/spark,linhongliu-db,PR review,Code review,created,61503.0,commented,,,
-23932284087,2026-12-18,2026-12-18 06:05:32,6,apache/spark,linhongliu-db,PR review,Code review,created,61503.0,commented,,,
-23932285567,2026-12-18,2026-12-18 06:05:33,6,apache/spark,linhongliu-db,PR review,Code review,created,61503.0,commented,,,
-23932287306,2026-12-18,2026-12-18 06:05:34,6,apache/spark,linhongliu-db,PR review comment,Code review,created,61503.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/ColumnResolutionHelper.scala
-23932287217,2026-12-18,2026-12-18 06:05:35,6,apache/spark,linhongliu-db,PR review,Code review,created,61503.0,commented,,,
-23932288704,2026-12-18,2026-12-18 06:05:36,6,apache/spark,linhongliu-db,PR review,Code review,created,61503.0,commented,,,
-23932290671,2026-12-18,2026-12-18 06:05:36,6,apache/spark,linhongliu-db,PR review comment,Code review,created,61503.0,,,sql/core,sql/core/src/test/scala/org/apache/spark/sql/SubquerySuite.scala
-23932290526,2026-12-18,2026-12-18 06:05:37,6,apache/spark,linhongliu-db,PR review,Code review,created,61503.0,commented,,,
-23932292238,2026-12-18,2026-12-18 06:05:38,6,apache/spark,linhongliu-db,PR review,Code review,created,61503.0,commented,,,
-23932316529,2026-12-18,2026-12-18 06:05:51,6,apache/spark,linhongliu-db,Issue / PR comment,Discussion,created,61503.0,,,,
-23932573811,2026-12-18,2026-12-18 06:09:17,6,apache/spark,gnanda,PR review comment,Code review,created,61024.0,,,python/pyspark,python/pyspark/sql/streaming/python_streaming_source_runner.py
-23932618810,2026-12-18,2026-12-18 06:09:44,6,apache/spark,sarutak,PR review comment,Code review,created,61571.0,,,sql/core,sql/core/src/main/scala/org/apache/spark/sql/execution/datasources/DataSource.scala
-23932619010,2026-12-18,2026-12-18 06:09:44,6,apache/spark,sarutak,PR review comment,Code review,created,61571.0,,,sql/core,sql/core/src/main/scala/org/apache/spark/sql/execution/datasources/DataSource.scala
-23932619111,2026-12-18,2026-12-18 06:09:44,6,apache/spark,sarutak,PR review comment,Code review,created,61571.0,,,sql/hive,sql/hive/src/test/scala/org/apache/spark/sql/hive/orc/HiveOrcQuerySuite.scala
-23932612806,2026-12-18,2026-12-18 06:09:44,6,apache/spark,sarutak,PR review comment,Code review,created,61571.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/internal/SQLConf.scala
-23932612560,2026-12-18,2026-12-18 06:09:44,6,apache/spark,sarutak,PR review comment,Code review,created,61571.0,,,sql/core,sql/core/src/main/scala/org/apache/spark/sql/execution/datasources/rules.scala
-23932611729,2026-12-18,2026-12-18 06:09:47,6,apache/spark,sarutak,PR review,Code review,created,61571.0,commented,,,
-23932970685,2026-12-18,2026-12-18 06:14:16,6,apache/spark,ulysses-you,PR review comment,Code review,created,61572.0,,,common/unsafe,common/unsafe/src/main/java/org/apache/spark/unsafe/types/UTF8String.java
-23932970513,2026-12-18,2026-12-18 06:14:17,6,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
-23932972587,2026-12-18,2026-12-18 06:14:18,6,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
-23932974367,2026-12-18,2026-12-18 06:14:20,6,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
-23932976338,2026-12-18,2026-12-18 06:14:21,6,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
-23932978486,2026-12-18,2026-12-18 06:14:23,6,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
-23932980630,2026-12-18,2026-12-18 06:14:24,6,apache/spark,ulysses-you,PR review comment,Code review,created,61572.0,,,common/unsafe,common/unsafe/src/main/java/org/apache/spark/unsafe/types/UTF8String.java
-23932982685,2026-12-18,2026-12-18 06:14:25,6,apache/spark,ulysses-you,PR review comment,Code review,created,61572.0,,,common/unsafe,common/unsafe/src/test/java/org/apache/spark/unsafe/types/UTF8StringSuite.java
-23932980578,2026-12-18,2026-12-18 06:14:25,6,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
-23932982609,2026-12-18,2026-12-18 06:14:26,6,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
-23932984731,2026-12-18,2026-12-18 06:14:27,6,apache/spark,ulysses-you,PR review comment,Code review,created,61572.0,,,common/unsafe,common/unsafe/src/main/java/org/apache/spark/unsafe/types/UTF8String.java
-23932984630,2026-12-18,2026-12-18 06:14:28,6,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
-23932986928,2026-12-18,2026-12-18 06:14:29,6,apache/spark,ulysses-you,PR review comment,Code review,created,61572.0,,,common/unsafe,common/unsafe/src/main/java/org/apache/spark/unsafe/types/UTF8String.java
-23932986688,2026-12-18,2026-12-18 06:14:29,6,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
-23932988934,2026-12-18,2026-12-18 06:14:30,6,apache/spark,ulysses-you,PR review comment,Code review,created,61572.0,,,common/unsafe,common/unsafe/src/test/java/org/apache/spark/unsafe/array/ByteArrayMethodsSuite.java
-23932988710,2026-12-18,2026-12-18 06:14:31,6,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
-23932990814,2026-12-18,2026-12-18 06:14:33,6,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
-23932993058,2026-12-18,2026-12-18 06:14:34,6,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
-23932995124,2026-12-18,2026-12-18 06:14:35,6,apache/spark,ulysses-you,PR review comment,Code review,created,61572.0,,,common/unsafe,common/unsafe/src/main/java/org/apache/spark/unsafe/types/UTF8String.java
-23932995062,2026-12-18,2026-12-18 06:14:36,6,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
-23932996957,2026-12-18,2026-12-18 06:14:37,6,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
-23932999261,2026-12-18,2026-12-18 06:14:38,6,apache/spark,ulysses-you,PR review comment,Code review,created,61572.0,,,common/unsafe,common/unsafe/src/main/java/org/apache/spark/unsafe/types/UTF8String.java
-23932999191,2026-12-18,2026-12-18 06:14:39,6,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
-23933000947,2026-12-18,2026-12-18 06:14:40,6,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
-23933003127,2026-12-18,2026-12-18 06:14:41,6,apache/spark,ulysses-you,PR review comment,Code review,created,61572.0,,,common/unsafe,common/unsafe/src/test/java/org/apache/spark/unsafe/types/UTF8StringSuite.java
-23933003052,2026-12-18,2026-12-18 06:14:42,6,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
-23933025065,2026-12-18,2026-12-18 06:14:58,6,apache/spark,ulysses-you,Issue / PR comment,Discussion,created,61572.0,,,,
-23933192681,2026-12-18,2026-12-18 06:17:09,6,apache/spark,raviston,PR review comment,Code review,created,61040.0,,,sql/core,sql/core/src/main/scala/org/apache/spark/sql/execution/datasources/orc/OrcFilters.scala
-23933192683,2026-12-18,2026-12-18 06:17:10,6,apache/spark,raviston,PR review,Code review,created,61040.0,commented,,,
-23933196529,2026-12-18,2026-12-18 06:17:11,6,apache/spark,raviston,Issue / PR comment,Discussion,created,61040.0,,,,
-23933753532,2026-12-18,2026-12-18 06:24:28,6,apache/spark,cuiyanxiang,Issue / PR comment,Discussion,created,61631.0,,,,
-23934306916,2026-12-18,2026-12-18 06:31:33,6,apache/spark,yyanyy,PR review comment,Code review,created,60829.0,,,sql/core,sql/core/src/main/scala/org/apache/spark/sql/catalyst/analysis/EvalSubqueriesForTimeTravel.scala
-23934306716,2026-12-18,2026-12-18 06:31:34,6,apache/spark,yyanyy,PR review,Code review,created,60829.0,commented,,,
-23934750567,2026-12-18,2026-12-18 06:37:15,6,apache/spark,sarutak,PR review,Code review,created,61517.0,approved,,,
-23935488047,2026-12-18,2026-12-18 06:46:36,6,apache/spark,huaxingao,Issue / PR comment,Discussion,created,59137.0,,,,
-23935612432,2026-12-18,2026-12-18 06:48:12,6,apache/spark,huaxingao,Issue / PR comment,Discussion,created,59137.0,,,,
-23936561306,2026-12-18,2026-12-18 06:55:31,6,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61633.0,,AVRO,,
-23936187682,2026-12-18,2026-12-18 06:55:31,6,apache/spark,cloud-fan,Pull request,Pull requests,opened,61633.0,,,,
-23936561008,2026-12-18,2026-12-18 06:55:31,6,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61633.0,,AVRO,,
-23936408358,2026-12-18,2026-12-18 06:58:15,6,apache/spark,sarutak,PR review comment,Code review,created,61572.0,,,common/unsafe,common/unsafe/src/test/java/org/apache/spark/unsafe/types/UTF8StringSuite.java
-23936401271,2026-12-18,2026-12-18 06:58:15,6,apache/spark,sarutak,PR review comment,Code review,created,61572.0,,,common/unsafe,common/unsafe/src/test/java/org/apache/spark/unsafe/types/UTF8StringSuite.java
-23936401500,2026-12-18,2026-12-18 06:58:15,6,apache/spark,sarutak,PR review comment,Code review,created,61572.0,,,common/unsafe,common/unsafe/src/test/java/org/apache/spark/unsafe/types/UTF8StringSuite.java
-23936402320,2026-12-18,2026-12-18 06:58:17,6,apache/spark,sarutak,PR review,Code review,created,61572.0,approved,,,
-23936427168,2026-12-18,2026-12-18 06:58:34,6,apache/spark,pratham76,Issue / PR comment,Discussion,created,60965.0,,,,
-23938653880,2026-12-18,2026-12-18 07:25:56,7,apache/spark,selvaraj-mukesh,Star,Community interest,started,,,,,
-23940192444,2026-12-18,2026-12-18 07:44:33,7,apache/spark,pan3793,PR review,Code review,created,61571.0,commented,,,
-23940195510,2026-12-18,2026-12-18 07:44:35,7,apache/spark,pan3793,PR review comment,Code review,created,61571.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/internal/SQLConf.scala
-23940195386,2026-12-18,2026-12-18 07:44:35,7,apache/spark,pan3793,PR review,Code review,created,61571.0,commented,,,
-23940198516,2026-12-18,2026-12-18 07:44:37,7,apache/spark,pan3793,PR review,Code review,created,61571.0,commented,,,
-23940198693,2026-12-18,2026-12-18 07:44:37,7,apache/spark,pan3793,PR review comment,Code review,created,61571.0,,,sql/core,sql/core/src/main/scala/org/apache/spark/sql/execution/datasources/DataSource.scala
-23940201902,2026-12-18,2026-12-18 07:44:40,7,apache/spark,pan3793,PR review,Code review,created,61571.0,commented,,,
-23940206513,2026-12-18,2026-12-18 07:44:42,7,apache/spark,pan3793,PR review,Code review,created,61571.0,commented,,,
-23940210704,2026-12-18,2026-12-18 07:44:44,7,apache/spark,pan3793,Issue / PR comment,Discussion,created,61571.0,,,,
-23940514109,2026-12-18,2026-12-18 07:48:13,7,apache/spark,heartsavior,Issue / PR comment,Discussion,created,60705.0,,,,
-23940571408,2026-12-18,2026-12-18 07:48:13,7,apache/spark,heartsavior,Pull request,Pull requests,closed,60705.0,,,,
-23940622689,2026-12-18,2026-12-18 07:49:30,7,apache/spark,heartsavior,Issue / PR comment,Discussion,created,60705.0,,,,
-23940978967,2026-12-18,2026-12-18 07:53:38,7,apache/spark,shadowell,Issue / PR comment,Discussion,created,61474.0,,,,
-23940983467,2026-12-18,2026-12-18 07:53:42,7,apache/spark,shadowell,Issue / PR comment,Discussion,created,61475.0,,,,
-23940987791,2026-12-18,2026-12-18 07:53:45,7,apache/spark,shadowell,Issue / PR comment,Discussion,created,61476.0,,,,
-23941465909,2026-12-18,2026-12-18 07:59:16,7,apache/spark,heartsavior,Issue / PR comment,Discussion,created,61536.0,,,,
-23941618847,2026-12-18,2026-12-18 08:01:03,8,apache/spark,heartsavior,Issue / PR comment,Discussion,created,61536.0,,,,
-23941671799,2026-12-18,2026-12-18 08:01:03,8,apache/spark,heartsavior,Pull request,Pull requests,closed,61536.0,,,,
-23941751870,2026-12-18,2026-12-18 08:02:35,8,apache/spark,heartsavior,Issue / PR comment,Discussion,created,61536.0,,,,
-23942203274,2026-12-18,2026-12-18 08:07:33,8,apache/spark,pan3793,PR review,Code review,created,61474.0,approved,,,
-23942308973,2026-12-18,2026-12-18 08:08:39,8,apache/spark,heartsavior,Issue / PR comment,Discussion,created,61360.0,,,,
-23942826718,2026-12-18,2026-12-18 08:14:05,8,apache/spark,heartsavior,PR review comment,Code review,created,60657.0,,,sql/core,sql/core/src/main/scala/org/apache/spark/sql/execution/python/streaming/PythonStreamingSourceRunner.scala
-23942810998,2026-12-18,2026-12-18 08:14:06,8,apache/spark,heartsavior,PR review,Code review,created,60657.0,commented,,,
-23942812651,2026-12-18,2026-12-18 08:14:07,8,apache/spark,heartsavior,PR review,Code review,created,60657.0,commented,,,
-23942935067,2026-12-18,2026-12-18 08:15:27,8,apache/spark,pan3793,PR review,Code review,created,61218.0,commented,,,
-23942961427,2026-12-18,2026-12-18 08:15:42,8,apache/spark,cloud-fan,Issue / PR comment,Discussion,created,59523.0,,,,
-23943122778,2026-12-18,2026-12-18 08:17:25,8,apache/spark,pan3793,PR review comment,Code review,created,61218.0,,,core/src,core/src/main/scala/org/apache/spark/executor/TaskMetrics.scala
-23943121974,2026-12-18,2026-12-18 08:17:27,8,apache/spark,pan3793,PR review,Code review,created,61218.0,commented,,,
-23943177429,2026-12-18,2026-12-18 08:18:02,8,apache/spark,heartsavior,Issue / PR comment,Discussion,created,60669.0,,,,
-23943179921,2026-12-18,2026-12-18 08:18:04,8,apache/spark,heartsavior,Issue / PR comment,Discussion,created,61621.0,,,,
-23943184012,2026-12-18,2026-12-18 08:18:06,8,apache/spark,heartsavior,Issue / PR comment,Discussion,created,61591.0,,,,
-23943186482,2026-12-18,2026-12-18 08:18:08,8,apache/spark,heartsavior,Issue / PR comment,Discussion,created,61535.0,,,,
-23943189168,2026-12-18,2026-12-18 08:18:10,8,apache/spark,heartsavior,Issue / PR comment,Discussion,created,61442.0,,,,
-23943191789,2026-12-18,2026-12-18 08:18:12,8,apache/spark,heartsavior,Issue / PR comment,Discussion,created,61441.0,,,,
-23944051217,2026-12-18,2026-12-18 08:27:30,8,apache/spark,heartsavior,PR review comment,Code review,created,60669.0,,,docs/streaming,docs/streaming/ss-migration-guide.md
-23944046400,2026-12-18,2026-12-18 08:27:31,8,apache/spark,heartsavior,PR review,Code review,created,60669.0,commented,,,
-23944724492,2026-12-18,2026-12-18 08:34:58,8,apache/spark,heartsavior,Issue / PR comment,Discussion,created,61440.0,,,,
-23944717057,2026-12-18,2026-12-18 08:34:59,8,apache/spark,heartsavior,PR review,Code review,created,61440.0,commented,,,
-23945073856,2026-12-18,2026-12-18 08:38:46,8,apache/spark,heartsavior,PR review comment,Code review,created,60669.0,,,docs/streaming,docs/streaming/ss-migration-guide.md
-23945060744,2026-12-18,2026-12-18 08:38:48,8,apache/spark,heartsavior,PR review,Code review,created,60669.0,commented,,,
-23945947420,2026-12-18,2026-12-18 08:48:24,8,apache/spark,jprinet,Issue / PR comment,Discussion,created,59431.0,,,,
-23946246059,2026-12-18,2026-12-18 08:51:39,8,apache/spark,heartsavior,PR review comment,Code review,created,61440.0,,,sql/core,sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/join/StreamingSymmetricHashJoinExec.scala
-23946245828,2026-12-18,2026-12-18 08:51:40,8,apache/spark,heartsavior,PR review,Code review,created,61440.0,commented,,,
-23946249007,2026-12-18,2026-12-18 08:51:42,8,apache/spark,heartsavior,PR review,Code review,created,61440.0,commented,,,
-23947067653,2026-12-18,2026-12-18 09:00:27,9,apache/spark,dejankrak-db,Pull request,Pull requests,opened,61634.0,,,,
-23947072884,2026-12-18,2026-12-18 09:00:31,9,apache/spark,dejankrak-db,Pull request,Pull requests,opened,61635.0,,,,
-23947077382,2026-12-18,2026-12-18 09:00:34,9,apache/spark,dejankrak-db,Pull request,Pull requests,opened,61636.0,,,,
-23947109836,2026-12-18,2026-12-18 09:00:53,9,apache/spark,dejankrak-db,Pull request,Pull requests,opened,61637.0,,,,
-23947512962,2026-12-18,2026-12-18 09:00:53,9,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61637.0,,DOCS,,
-23947512639,2026-12-18,2026-12-18 09:00:53,9,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61637.0,,DOCS,,
-23947517664,2026-12-18,2026-12-18 09:00:56,9,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61638.0,,DOCS,,
-23947518180,2026-12-18,2026-12-18 09:00:56,9,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61638.0,,DOCS,,
-23947113903,2026-12-18,2026-12-18 09:00:56,9,apache/spark,dejankrak-db,Pull request,Pull requests,opened,61638.0,,,,
-23947119107,2026-12-18,2026-12-18 09:01:00,9,apache/spark,dejankrak-db,Pull request,Pull requests,opened,61639.0,,,,
-23947523052,2026-12-18,2026-12-18 09:01:00,9,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61639.0,,DOCS,,
-23947523386,2026-12-18,2026-12-18 09:01:00,9,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61639.0,,DOCS,,
-23947497204,2026-12-18,2026-12-18 09:01:08,9,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61633.0,,AVRO,,
-23947528510,2026-12-18,2026-12-18 09:01:20,9,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61640.0,,DOCS,,
-23947528852,2026-12-18,2026-12-18 09:01:20,9,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61640.0,,DOCS,,
-23947152670,2026-12-18,2026-12-18 09:01:20,9,apache/spark,dejankrak-db,Pull request,Pull requests,opened,61640.0,,,,
-23947534583,2026-12-18,2026-12-18 09:01:24,9,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61641.0,,DOCS,,
-23947534215,2026-12-18,2026-12-18 09:01:24,9,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61641.0,,DOCS,,
-23947157775,2026-12-18,2026-12-18 09:01:24,9,apache/spark,dejankrak-db,Pull request,Pull requests,opened,61641.0,,,,
-23947540606,2026-12-18,2026-12-18 09:01:27,9,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61642.0,,DOCS,,
-23947540260,2026-12-18,2026-12-18 09:01:27,9,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61642.0,,DOCS,,
-23947163223,2026-12-18,2026-12-18 09:01:27,9,apache/spark,dejankrak-db,Pull request,Pull requests,opened,61642.0,,,,
-23947388596,2026-12-18,2026-12-18 09:03:50,9,apache/spark,dejankrak-db,Issue / PR comment,Discussion,created,61634.0,,,,
-23947501442,2026-12-18,2026-12-18 09:03:51,9,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61634.0,,DOCS,,
-23947501099,2026-12-18,2026-12-18 09:03:51,9,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61634.0,,DOCS,,
-23947505348,2026-12-18,2026-12-18 09:03:56,9,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61635.0,,SQL,,
-23947397676,2026-12-18,2026-12-18 09:03:56,9,apache/spark,dejankrak-db,Issue / PR comment,Discussion,created,61635.0,,,,
-23947508855,2026-12-18,2026-12-18 09:04:01,9,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61636.0,,SQL,,
-23947406418,2026-12-18,2026-12-18 09:04:01,9,apache/spark,dejankrak-db,Issue / PR comment,Discussion,created,61636.0,,,,
-23949315904,2026-12-18,2026-12-18 09:15:02,9,apache/spark,github-actions[bot],Pull request,Pull requests,unlabeled,61218.0,,CORE,,
-23948647275,2026-12-18,2026-12-18 09:16:37,9,apache/spark,zhengruifeng,PR review,Code review,created,61474.0,approved,,,
-23948888292,2026-12-18,2026-12-18 09:16:51,9,apache/spark,zhengruifeng,Pull request,Pull requests,closed,61474.0,,,,
-23948963934,2026-12-18,2026-12-18 09:19:51,9,apache/spark,zhengruifeng,Issue / PR comment,Discussion,created,61474.0,,,,
-23949016341,2026-12-18,2026-12-18 09:20:25,9,apache/spark,zhengruifeng,PR review,Code review,created,61628.0,approved,,,
-23949900318,2026-12-18,2026-12-18 09:23:34,9,apache/spark,pan3793,Pull request,Pull requests,closed,61218.0,,,,
-23949795865,2026-12-18,2026-12-18 09:28:20,9,apache/spark,savicstefan,PR review comment,Code review,created,61613.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/types/PhysicalDataType.scala
-23949785813,2026-12-18,2026-12-18 09:28:21,9,apache/spark,savicstefan,PR review,Code review,created,61613.0,commented,,,
-23949798656,2026-12-18,2026-12-18 09:28:23,9,apache/spark,savicstefan,PR review comment,Code review,created,61613.0,,,common/variant,common/variant/src/test/scala/org/apache/spark/types/variant/VariantCompareSuite.scala
-23949790444,2026-12-18,2026-12-18 09:28:24,9,apache/spark,savicstefan,PR review,Code review,created,61613.0,commented,,,
-23949793036,2026-12-18,2026-12-18 09:28:25,9,apache/spark,savicstefan,PR review,Code review,created,61613.0,commented,,,
-30533382895,2026-12-18,2026-12-18 09:29:29,9,apache/spark,pan3793,Push,Code changes,,,,,,
-23949934897,2026-12-18,2026-12-18 09:29:52,9,apache/spark,pasindusuraweera,Star,Community interest,started,,,,,
-23949937693,2026-12-18,2026-12-18 09:29:53,9,apache/spark,pan3793,Issue / PR comment,Discussion,created,61218.0,,,,
-23950483169,2026-12-18,2026-12-18 09:35:29,9,apache/spark,heartsavior,PR review comment,Code review,created,61475.0,,,sql/core,sql/core/src/test/scala/org/apache/spark/sql/streaming/StreamTest.scala
-23950486115,2026-12-18,2026-12-18 09:35:32,9,apache/spark,heartsavior,PR review,Code review,created,61475.0,commented,,,
-23951018257,2026-12-18,2026-12-18 09:41:04,9,apache/spark,heartsavior,PR review,Code review,created,61476.0,commented,,,
-23951141291,2026-12-18,2026-12-18 09:42:21,9,apache/spark,peter-toth,PR review,Code review,created,61623.0,commented,,,
-23953219884,2026-12-18,2026-12-18 09:47:15,9,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61630.0,,DOCS,,
-23952503737,2026-12-18,2026-12-18 09:56:10,9,apache/spark,peter-toth,PR review,Code review,created,61623.0,approved,,,
-23952702024,2026-12-18,2026-12-18 09:58:10,9,apache/spark,bojana-db,PR review comment,Code review,created,61613.0,,,common/variant,common/variant/src/main/java/org/apache/spark/types/variant/Variant.java
-23952703705,2026-12-18,2026-12-18 09:58:12,9,apache/spark,bojana-db,PR review,Code review,created,61613.0,commented,,,
-23952787531,2026-12-18,2026-12-18 09:59:03,9,apache/spark,ulysses-you,Issue / PR comment,Discussion,created,61174.0,,,,
-23952806706,2026-12-18,2026-12-18 09:59:16,9,apache/spark,bojana-db,PR review comment,Code review,created,61613.0,,,common/variant,common/variant/src/main/java/org/apache/spark/types/variant/Variant.java
-23952807551,2026-12-18,2026-12-18 09:59:17,9,apache/spark,bojana-db,PR review,Code review,created,61613.0,commented,,,
-23953213319,2026-12-18,2026-12-18 10:03:25,10,apache/spark,ulysses-you,Issue / PR comment,Discussion,created,61572.0,,,,
-23953213762,2026-12-18,2026-12-18 10:03:27,10,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
-23953216367,2026-12-18,2026-12-18 10:03:28,10,apache/spark,ulysses-you,PR review comment,Code review,created,61572.0,,,common/unsafe,common/unsafe/src/test/java/org/apache/spark/unsafe/types/UTF8StringSuite.java
-23953216119,2026-12-18,2026-12-18 10:03:29,10,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
-23953219468,2026-12-18,2026-12-18 10:03:30,10,apache/spark,ulysses-you,PR review comment,Code review,created,61572.0,,,common/unsafe,common/unsafe/src/test/java/org/apache/spark/unsafe/types/UTF8StringSuite.java
-23953219241,2026-12-18,2026-12-18 10:03:30,10,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
-23953640359,2026-12-18,2026-12-18 10:07:41,10,apache/spark,anshulbaliga7,Issue / PR comment,Discussion,created,58167.0,,,,
-23953685816,2026-12-18,2026-12-18 10:08:08,10,apache/spark,cloud-fan,Issue / PR comment,Discussion,created,61597.0,,,,
-23954929642,2026-12-18,2026-12-18 10:20:48,10,apache/spark,peter-toth,PR review comment,Code review,created,61602.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/plans/logical/QueryPlanConstraints.scala
-23954932439,2026-12-18,2026-12-18 10:20:51,10,apache/spark,peter-toth,PR review,Code review,created,61602.0,commented,,,
-23954959827,2026-12-18,2026-12-18 10:21:10,10,apache/spark,peter-toth,PR review,Code review,updated,61602.0,commented,,,
-23956090015,2026-12-18,2026-12-18 10:32:50,10,apache/spark,bojana-db,PR review comment,Code review,created,61613.0,,,common/variant,common/variant/src/main/java/org/apache/spark/types/variant/Variant.java
-23956092669,2026-12-18,2026-12-18 10:32:52,10,apache/spark,bojana-db,PR review,Code review,created,61613.0,commented,,,
-23956485498,2026-12-18,2026-12-18 10:36:47,10,apache/spark,bojana-db,PR review comment,Code review,created,61613.0,,,common/variant,common/variant/src/main/java/org/apache/spark/types/variant/Variant.java
-23956466369,2026-12-18,2026-12-18 10:36:49,10,apache/spark,bojana-db,PR review,Code review,created,61613.0,commented,,,
-23957669242,2026-12-18,2026-12-18 10:49:09,10,apache/spark,bojana-db,PR review comment,Code review,created,61613.0,,,common/variant,common/variant/src/test/scala/org/apache/spark/types/variant/VariantCompareSuite.scala
-23958204729,2026-12-18,2026-12-18 10:49:24,10,apache/spark,github-actions[bot],Pull request,Pull requests,unlabeled,61633.0,,AVRO,,
-23957918529,2026-12-18,2026-12-18 10:51:47,10,apache/spark,bojana-db,PR review,Code review,created,61613.0,commented,,,
-23958974056,2026-12-18,2026-12-18 11:02:42,11,apache/spark,heartsavior,Issue / PR comment,Discussion,created,60668.0,,,,
-23958981692,2026-12-18,2026-12-18 11:02:51,11,apache/spark,tharun026,Pull request,Pull requests,opened,61643.0,,,,
-23960330598,2026-12-18,2026-12-18 11:02:51,11,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61643.0,,SQL,,
-23961202636,2026-12-18,2026-12-18 11:25:59,11,apache/spark,heartsavior,Issue / PR comment,Discussion,created,61476.0,,,,
-23961380702,2026-12-18,2026-12-18 11:27:55,11,apache/spark,heartsavior,PR review,Code review,created,60668.0,commented,,,
-23961385295,2026-12-18,2026-12-18 11:27:56,11,apache/spark,heartsavior,PR review comment,Code review,created,60668.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/UnsupportedOperationChecker.scala
-23961384869,2026-12-18,2026-12-18 11:27:57,11,apache/spark,heartsavior,PR review,Code review,created,60668.0,commented,,,
-23961387783,2026-12-18,2026-12-18 11:27:59,11,apache/spark,heartsavior,PR review,Code review,created,60668.0,commented,,,
-23961395279,2026-12-18,2026-12-18 11:28:01,11,apache/spark,heartsavior,PR review comment,Code review,created,60668.0,,,docs/streaming,docs/streaming/apis-on-dataframes-and-datasets.md
-23961392093,2026-12-18,2026-12-18 11:28:02,11,apache/spark,heartsavior,PR review,Code review,created,60668.0,commented,,,
-23961395160,2026-12-18,2026-12-18 11:28:04,11,apache/spark,heartsavior,PR review,Code review,created,60668.0,commented,,,
-23961398221,2026-12-18,2026-12-18 11:28:06,11,apache/spark,heartsavior,PR review,Code review,created,60668.0,commented,,,
-23961402253,2026-12-18,2026-12-18 11:28:07,11,apache/spark,heartsavior,PR review comment,Code review,created,60668.0,,,docs/streaming,docs/streaming/apis-on-dataframes-and-datasets.md
-23961401999,2026-12-18,2026-12-18 11:28:08,11,apache/spark,heartsavior,PR review,Code review,created,60668.0,commented,,,
-23961405711,2026-12-18,2026-12-18 11:28:11,11,apache/spark,heartsavior,PR review,Code review,created,60668.0,commented,,,
-23961409443,2026-12-18,2026-12-18 11:28:13,11,apache/spark,heartsavior,PR review,Code review,created,60668.0,commented,,,
-23961412703,2026-12-18,2026-12-18 11:28:14,11,apache/spark,heartsavior,PR review comment,Code review,created,60668.0,,,sql/catalyst,sql/catalyst/src/test/scala/org/apache/spark/sql/catalyst/analysis/StreamingJoinHelperSuite.scala
-23961412457,2026-12-18,2026-12-18 11:28:15,11,apache/spark,heartsavior,PR review,Code review,created,60668.0,commented,,,
-23961415743,2026-12-18,2026-12-18 11:28:17,11,apache/spark,heartsavior,PR review,Code review,created,60668.0,commented,,,
-23961419141,2026-12-18,2026-12-18 11:28:18,11,apache/spark,heartsavior,PR review comment,Code review,created,60668.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/internal/SQLConf.scala
-23961418885,2026-12-18,2026-12-18 11:28:19,11,apache/spark,heartsavior,PR review,Code review,created,60668.0,commented,,,
-23961494188,2026-12-18,2026-12-18 11:29:07,11,apache/spark,heartsavior,Issue / PR comment,Discussion,created,60668.0,,,,
-23964955455,2026-12-18,2026-12-18 12:05:46,12,apache/spark,dejankrak-db,Issue / PR comment,Discussion,created,61634.0,,,,
-23965500349,2026-12-18,2026-12-18 12:11:21,12,apache/spark,anshulbaliga7,Pull request,Pull requests,opened,61644.0,,,,
-23966322137,2026-12-18,2026-12-18 12:11:21,12,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61644.0,,PYTHON,,
-23966322415,2026-12-18,2026-12-18 12:11:21,12,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61644.0,,PYTHON,,
-23967027111,2026-12-18,2026-12-18 12:27:05,12,apache/spark,uros-b,PR review,Code review,created,61612.0,approved,,,
-23967078168,2026-12-18,2026-12-18 12:27:34,12,apache/spark,uros-b,Issue / PR comment,Discussion,created,61612.0,,,,
-23967314641,2026-12-18,2026-12-18 12:27:34,12,apache/spark,uros-b,Pull request,Pull requests,closed,61612.0,,,,
-23967316257,2026-12-18,2026-12-18 12:30:05,12,apache/spark,uros-b,Issue / PR comment,Discussion,created,61612.0,,,,
-23967396206,2026-12-18,2026-12-18 12:30:55,12,apache/spark,uros-b,Issue / PR comment,Discussion,created,60634.0,,,,
-23967530873,2026-12-18,2026-12-18 12:32:13,12,apache/spark,uros-b,Issue / PR comment,Discussion,created,61352.0,,,,
-23968635586,2026-12-18,2026-12-18 12:33:13,12,apache/spark,savicstefan,Pull request,Pull requests,closed,61611.0,,,,
-23967623317,2026-12-18,2026-12-18 12:33:16,12,apache/spark,uros-b,PR review,Code review,created,61611.0,commented,,,
-23967817334,2026-12-18,2026-12-18 12:35:14,12,apache/spark,uros-b,Issue / PR comment,Discussion,created,60634.0,,,,
-23969001774,2026-12-18,2026-12-18 12:47:12,12,apache/spark,cloud-fan,PR review comment,Code review,created,60829.0,,,sql/core,sql/core/src/main/scala/org/apache/spark/sql/catalyst/analysis/EvalSubqueriesForTimeTravel.scala
-23968986103,2026-12-18,2026-12-18 12:47:15,12,apache/spark,cloud-fan,PR review,Code review,created,60829.0,approved,,,
-23968991733,2026-12-18,2026-12-18 12:47:19,12,apache/spark,cloud-fan,PR review,Code review,created,60829.0,commented,,,
-23970320706,2026-12-18,2026-12-18 13:00:39,13,apache/spark,savicstefan,PR review,Code review,created,61613.0,commented,,,
-23970321047,2026-12-18,2026-12-18 13:00:39,13,apache/spark,savicstefan,PR review comment,Code review,created,61613.0,,,common/variant,common/variant/src/main/java/org/apache/spark/types/variant/Variant.java
-23970323549,2026-12-18,2026-12-18 13:00:40,13,apache/spark,savicstefan,PR review comment,Code review,created,61613.0,,,common/variant,common/variant/src/main/java/org/apache/spark/types/variant/Variant.java
-23970323459,2026-12-18,2026-12-18 13:00:41,13,apache/spark,savicstefan,PR review,Code review,created,61613.0,commented,,,
-23970326640,2026-12-18,2026-12-18 13:00:42,13,apache/spark,savicstefan,PR review comment,Code review,created,61613.0,,,common/variant,common/variant/src/test/scala/org/apache/spark/types/variant/VariantCompareSuite.scala
-23970326544,2026-12-18,2026-12-18 13:00:43,13,apache/spark,savicstefan,PR review,Code review,created,61613.0,commented,,,
-23972708067,2026-12-18,2026-12-18 13:01:21,13,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,59583.0,,SQL,,
-23970429856,2026-12-18,2026-12-18 13:01:40,13,apache/spark,savicstefan,PR review comment,Code review,created,61613.0,,,common/variant,common/variant/src/main/java/org/apache/spark/types/variant/Variant.java
-23970425626,2026-12-18,2026-12-18 13:01:42,13,apache/spark,savicstefan,PR review,Code review,created,61613.0,commented,,,
-23971854892,2026-12-18,2026-12-18 13:15:37,13,apache/spark,zhengruifeng,Pull request,Pull requests,reopened,58566.0,,,,
-23973179644,2026-12-18,2026-12-18 13:28:40,13,apache/spark,linhongliu-db,Issue / PR comment,Discussion,created,61511.0,,,,
-23973638430,2026-12-18,2026-12-18 13:33:17,13,apache/spark,heartsavior,PR review,Code review,created,61475.0,approved,,,
-23973662118,2026-12-18,2026-12-18 13:33:25,13,apache/spark,heartsavior,Issue / PR comment,Discussion,created,61475.0,,,,
-23973718985,2026-12-18,2026-12-18 13:33:25,13,apache/spark,heartsavior,Pull request,Pull requests,closed,61475.0,,,,
-23974230230,2026-12-18,2026-12-18 13:38:47,13,apache/spark,heartsavior,Issue / PR comment,Discussion,created,61475.0,,,,
-23974326153,2026-12-18,2026-12-18 13:39:39,13,apache/spark,charlychiu,Fork,Community interest,forked,,,,,
-23974373126,2026-12-18,2026-12-18 13:40:07,13,apache/spark,charlychiu,Pull request,Pull requests,opened,61645.0,,,,
-23974992653,2026-12-18,2026-12-18 13:40:08,13,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61645.0,,CORE,,
-23975744230,2026-12-18,2026-12-18 13:53:05,13,apache/spark,xumingming,Issue / PR comment,Discussion,created,61602.0,,,,
-23977856593,2026-12-18,2026-12-18 14:03:49,14,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61633.0,,AVRO,,
-23977498342,2026-12-18,2026-12-18 14:09:26,14,apache/spark,brikiachraf,Fork,Community interest,forked,,,,,
-23977497381,2026-12-18,2026-12-18 14:09:29,14,apache/spark,heartsavior,Issue / PR comment,Discussion,created,61475.0,,,,
-23977960437,2026-12-18,2026-12-18 14:13:40,14,apache/spark,shadowell,Issue / PR comment,Discussion,created,61475.0,,,,
-23978602960,2026-12-18,2026-12-18 14:19:32,14,apache/spark,savicstefan,Pull request,Pull requests,opened,61646.0,,,,
+30521096514,2026-12-17 00:00:00,2026-12-17 06:25:04,6,apache/spark,heartsavior,Push,Code changes,,,,,,
+30542084545,2026-12-17 00:00:00,2026-12-17 09:18:40,9,apache/spark,cloud-fan,Push,Code changes,,,,,,
+30525833581,2026-12-17 00:00:00,2026-12-17 14:09:12,14,apache/spark,heartsavior,Push,Code changes,,,,,,
+23953545353,2026-12-17 00:00:00,2026-12-17 16:08:33,16,apache/spark,cloud-fan,Pull request,Pull requests,closed,61597.0,,,,
+23933674380,2026-12-17 00:00:00,2026-12-17 18:30:39,18,apache/spark,savicstefan,PR review comment,Code review,created,61613.0,,,common/variant,common/variant/src/main/java/org/apache/spark/types/variant/Variant.java
+23934331269,2026-12-17 00:00:00,2026-12-17 18:39:06,18,apache/spark,dejankrak-db,PR review comment,Code review,created,61436.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/CheckAnalysis.scala
+23967502343,2026-12-17 00:00:00,2026-12-17 19:10:41,19,apache/spark,uros-b,Pull request,Pull requests,closed,61352.0,,,,
+23938622735,2026-12-17 00:00:00,2026-12-17 19:26:20,19,apache/spark,mzhang181,PR review comment,Code review,created,61554.0,,,sql/core,sql/core/src/main/scala/org/apache/spark/sql/catalyst/analysis/ResolveMetricView.scala
+23945439310,2026-12-17 00:00:00,2026-12-17 20:25:40,20,apache/spark,dtenedor,PR review comment,Code review,created,61213.0,,,sql/api,sql/api/src/main/scala/org/apache/spark/sql/types/Metadata.scala
+23945758398,2026-12-17 00:00:00,2026-12-17 20:28:41,20,apache/spark,dtenedor,PR review comment,Code review,created,61213.0,,,sql/api,sql/api/src/main/scala/org/apache/spark/sql/types/StructType.scala
+23947524799,2026-12-17 00:00:00,2026-12-17 20:42:58,20,apache/spark,bojana-db,PR review comment,Code review,created,61613.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/types/PhysicalDataType.scala
+23953934871,2026-12-17 00:00:00,2026-12-17 21:35:58,21,apache/spark,metanil,PR review comment,Code review,created,60747.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/plans/physical/partitioning.scala
+23954170141,2026-12-17 00:00:00,2026-12-17 21:37:35,21,apache/spark,metanil,PR review comment,Code review,created,60747.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/TransformExpression.scala
+23954186134,2026-12-17 00:00:00,2026-12-17 21:37:45,21,apache/spark,metanil,PR review comment,Code review,created,60747.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/plans/physical/partitioning.scala
+23956884335,2026-12-17 00:00:00,2026-12-17 21:58:51,21,apache/spark,srielau,PR review comment,Code review,created,61213.0,,,sql/api,sql/api/src/main/scala/org/apache/spark/sql/types/Metadata.scala
+23956891098,2026-12-17 00:00:00,2026-12-17 21:58:54,21,apache/spark,srielau,PR review comment,Code review,created,61213.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/Analyzer.scala
+30545700565,2026-12-17 00:00:00,2026-12-17 22:09:34,22,apache/spark,szehon-ho,Push,Code changes,,,,,,
+30535315831,2026-12-17 00:00:00,2026-12-17 22:46:14,22,apache/spark,asf-gitbox-commits,Push,Code changes,,,,,,
+23964210135,2026-12-17 00:00:00,2026-12-17 22:57:53,22,apache/spark,holdenk,PR review comment,Code review,created,61040.0,,,sql/core,sql/core/src/main/scala/org/apache/spark/sql/execution/datasources/orc/OrcFilters.scala
+23966400512,2026-12-17 00:00:00,2026-12-17 23:19:41,23,apache/spark,dtenedor,PR review comment,Code review,created,61213.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/namedExpressions.scala
+23968493415,2026-12-17 00:00:00,2026-12-17 23:41:36,23,apache/spark,srielau,PR review comment,Code review,created,61213.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/namedExpressions.scala
+23969810438,2026-12-17 00:00:00,2026-12-17 23:58:32,23,apache/spark,holdenk,PR review comment,Code review,created,61014.0,,,python/pyspark,python/pyspark/sql/transpile.py
+23971985332,2026-12-18 00:00:00,2026-12-18 00:24:13,0,apache/spark,dejankrak-db,PR review comment,Code review,created,61384.0,,,python/pyspark,python/pyspark/pandas/tests/test_internal.py
+30538697822,2026-12-18 00:00:00,2026-12-18 01:59:10,1,apache/spark,ulysses-you,Push,Code changes,,,,,,
+30539828035,2026-12-18 00:00:00,2026-12-18 02:10:51,2,apache/spark,heartsavior,Push,Code changes,,,,,,
+30546485790,2026-12-18 00:00:00,2026-12-18 02:35:43,2,apache/spark,ulysses-you,Push,Code changes,,,,,,
+30547998547,2026-12-18 00:00:00,2026-12-18 02:48:49,2,apache/spark,ulysses-you,Push,Code changes,,,,,,
+23942632178,2026-12-18 00:00:00,2026-12-18 03:37:41,3,apache/spark,cloud-fan,Pull request,Pull requests,closed,59523.0,,,,
+23930881312,2026-12-18 00:00:00,2026-12-18 05:46:07,5,apache/spark,linhongliu-db,PR review comment,Code review,created,61511.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/Cast.scala
+23930881247,2026-12-18 00:00:00,2026-12-18 05:46:08,5,apache/spark,linhongliu-db,PR review,Code review,created,61511.0,commented,,,
+23930883161,2026-12-18 00:00:00,2026-12-18 05:46:09,5,apache/spark,linhongliu-db,PR review comment,Code review,created,61511.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/Cast.scala
+23930884254,2026-12-18 00:00:00,2026-12-18 05:46:10,5,apache/spark,linhongliu-db,PR review comment,Code review,created,61511.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/Cast.scala
+23930882950,2026-12-18 00:00:00,2026-12-18 05:46:10,5,apache/spark,linhongliu-db,PR review,Code review,created,61511.0,commented,,,
+23930884258,2026-12-18 00:00:00,2026-12-18 05:46:11,5,apache/spark,linhongliu-db,PR review,Code review,created,61511.0,commented,,,
+23930885865,2026-12-18 00:00:00,2026-12-18 05:46:11,5,apache/spark,linhongliu-db,PR review comment,Code review,created,61511.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/Cast.scala
+23930887507,2026-12-18 00:00:00,2026-12-18 05:46:12,5,apache/spark,linhongliu-db,PR review comment,Code review,created,61511.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/Cast.scala
+23930885811,2026-12-18 00:00:00,2026-12-18 05:46:12,5,apache/spark,linhongliu-db,PR review,Code review,created,61511.0,commented,,,
+23930887257,2026-12-18 00:00:00,2026-12-18 05:46:13,5,apache/spark,linhongliu-db,PR review,Code review,created,61511.0,commented,,,
+23930888983,2026-12-18 00:00:00,2026-12-18 05:46:14,5,apache/spark,linhongliu-db,PR review comment,Code review,created,61511.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/util/ArrayBasedMapBuilder.scala
+23930888752,2026-12-18 00:00:00,2026-12-18 05:46:14,5,apache/spark,linhongliu-db,PR review,Code review,created,61511.0,commented,,,
+23930890491,2026-12-18 00:00:00,2026-12-18 05:46:15,5,apache/spark,linhongliu-db,PR review comment,Code review,created,61511.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/internal/SQLConf.scala
+23930892104,2026-12-18 00:00:00,2026-12-18 05:46:16,5,apache/spark,linhongliu-db,PR review comment,Code review,created,61511.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/Cast.scala
+23930890393,2026-12-18 00:00:00,2026-12-18 05:46:16,5,apache/spark,linhongliu-db,PR review,Code review,created,61511.0,commented,,,
+23930892010,2026-12-18 00:00:00,2026-12-18 05:46:17,5,apache/spark,linhongliu-db,PR review,Code review,created,61511.0,commented,,,
+23930893544,2026-12-18 00:00:00,2026-12-18 05:46:17,5,apache/spark,linhongliu-db,PR review comment,Code review,created,61511.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/Cast.scala
+23930893284,2026-12-18 00:00:00,2026-12-18 05:46:18,5,apache/spark,linhongliu-db,PR review,Code review,created,61511.0,commented,,,
+23930894713,2026-12-18 00:00:00,2026-12-18 05:46:19,5,apache/spark,linhongliu-db,PR review,Code review,created,61511.0,commented,,,
+23930894823,2026-12-18 00:00:00,2026-12-18 05:46:19,5,apache/spark,linhongliu-db,PR review comment,Code review,created,61511.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/Cast.scala
+23931172073,2026-12-18 00:00:00,2026-12-18 05:50:03,5,apache/spark,linhongliu-db,PR review comment,Code review,created,61509.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/Analyzer.scala
+23931172407,2026-12-18 00:00:00,2026-12-18 05:50:04,5,apache/spark,linhongliu-db,PR review comment,Code review,created,61509.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/unresolved.scala
+23931175214,2026-12-18 00:00:00,2026-12-18 05:50:06,5,apache/spark,linhongliu-db,PR review comment,Code review,created,61509.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/Analyzer.scala
+23931175731,2026-12-18 00:00:00,2026-12-18 05:50:07,5,apache/spark,linhongliu-db,PR review comment,Code review,created,61509.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/Analyzer.scala
+23931166003,2026-12-18 00:00:00,2026-12-18 05:50:12,5,apache/spark,linhongliu-db,PR review,Code review,created,61509.0,commented,,,
+23931164362,2026-12-18 00:00:00,2026-12-18 05:50:12,5,apache/spark,linhongliu-db,PR review,Code review,created,61509.0,commented,,,
+23931167141,2026-12-18 00:00:00,2026-12-18 05:50:13,5,apache/spark,linhongliu-db,PR review,Code review,created,61509.0,commented,,,
+23931166540,2026-12-18 00:00:00,2026-12-18 05:50:13,5,apache/spark,linhongliu-db,PR review,Code review,created,61509.0,commented,,,
+23931189989,2026-12-18 00:00:00,2026-12-18 05:50:27,5,apache/spark,linhongliu-db,Issue / PR comment,Discussion,created,61509.0,,,,
+23931892854,2026-12-18 00:00:00,2026-12-18 06:00:18,6,apache/spark,luciferyang,Issue / PR comment,Discussion,created,61118.0,,,,
+23931896853,2026-12-18 00:00:00,2026-12-18 06:00:21,6,apache/spark,luciferyang,Issue / PR comment,Discussion,created,60869.0,,,,
+23932280021,2026-12-18 00:00:00,2026-12-18 06:05:28,6,apache/spark,linhongliu-db,PR review comment,Code review,created,61503.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/ColumnResolutionHelper.scala
+23932280996,2026-12-18 00:00:00,2026-12-18 06:05:29,6,apache/spark,linhongliu-db,PR review comment,Code review,created,61503.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/ColumnResolutionHelper.scala
+23932279827,2026-12-18 00:00:00,2026-12-18 06:05:29,6,apache/spark,linhongliu-db,PR review,Code review,created,61503.0,commented,,,
+23932282445,2026-12-18 00:00:00,2026-12-18 06:05:30,6,apache/spark,linhongliu-db,PR review comment,Code review,created,61503.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/ColumnResolutionHelper.scala
+23932280903,2026-12-18 00:00:00,2026-12-18 06:05:30,6,apache/spark,linhongliu-db,PR review,Code review,created,61503.0,commented,,,
+23932284151,2026-12-18 00:00:00,2026-12-18 06:05:31,6,apache/spark,linhongliu-db,PR review comment,Code review,created,61503.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/resolver/ExpressionResolver.scala
+23932282359,2026-12-18 00:00:00,2026-12-18 06:05:31,6,apache/spark,linhongliu-db,PR review,Code review,created,61503.0,commented,,,
+23932284087,2026-12-18 00:00:00,2026-12-18 06:05:32,6,apache/spark,linhongliu-db,PR review,Code review,created,61503.0,commented,,,
+23932285567,2026-12-18 00:00:00,2026-12-18 06:05:33,6,apache/spark,linhongliu-db,PR review,Code review,created,61503.0,commented,,,
+23932287306,2026-12-18 00:00:00,2026-12-18 06:05:34,6,apache/spark,linhongliu-db,PR review comment,Code review,created,61503.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/ColumnResolutionHelper.scala
+23932287217,2026-12-18 00:00:00,2026-12-18 06:05:35,6,apache/spark,linhongliu-db,PR review,Code review,created,61503.0,commented,,,
+23932288704,2026-12-18 00:00:00,2026-12-18 06:05:36,6,apache/spark,linhongliu-db,PR review,Code review,created,61503.0,commented,,,
+23932290671,2026-12-18 00:00:00,2026-12-18 06:05:36,6,apache/spark,linhongliu-db,PR review comment,Code review,created,61503.0,,,sql/core,sql/core/src/test/scala/org/apache/spark/sql/SubquerySuite.scala
+23932290526,2026-12-18 00:00:00,2026-12-18 06:05:37,6,apache/spark,linhongliu-db,PR review,Code review,created,61503.0,commented,,,
+23932292238,2026-12-18 00:00:00,2026-12-18 06:05:38,6,apache/spark,linhongliu-db,PR review,Code review,created,61503.0,commented,,,
+23932316529,2026-12-18 00:00:00,2026-12-18 06:05:51,6,apache/spark,linhongliu-db,Issue / PR comment,Discussion,created,61503.0,,,,
+23932573811,2026-12-18 00:00:00,2026-12-18 06:09:17,6,apache/spark,gnanda,PR review comment,Code review,created,61024.0,,,python/pyspark,python/pyspark/sql/streaming/python_streaming_source_runner.py
+23932618810,2026-12-18 00:00:00,2026-12-18 06:09:44,6,apache/spark,sarutak,PR review comment,Code review,created,61571.0,,,sql/core,sql/core/src/main/scala/org/apache/spark/sql/execution/datasources/DataSource.scala
+23932619010,2026-12-18 00:00:00,2026-12-18 06:09:44,6,apache/spark,sarutak,PR review comment,Code review,created,61571.0,,,sql/core,sql/core/src/main/scala/org/apache/spark/sql/execution/datasources/DataSource.scala
+23932619111,2026-12-18 00:00:00,2026-12-18 06:09:44,6,apache/spark,sarutak,PR review comment,Code review,created,61571.0,,,sql/hive,sql/hive/src/test/scala/org/apache/spark/sql/hive/orc/HiveOrcQuerySuite.scala
+23932612806,2026-12-18 00:00:00,2026-12-18 06:09:44,6,apache/spark,sarutak,PR review comment,Code review,created,61571.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/internal/SQLConf.scala
+23932612560,2026-12-18 00:00:00,2026-12-18 06:09:44,6,apache/spark,sarutak,PR review comment,Code review,created,61571.0,,,sql/core,sql/core/src/main/scala/org/apache/spark/sql/execution/datasources/rules.scala
+23932611729,2026-12-18 00:00:00,2026-12-18 06:09:47,6,apache/spark,sarutak,PR review,Code review,created,61571.0,commented,,,
+23932970685,2026-12-18 00:00:00,2026-12-18 06:14:16,6,apache/spark,ulysses-you,PR review comment,Code review,created,61572.0,,,common/unsafe,common/unsafe/src/main/java/org/apache/spark/unsafe/types/UTF8String.java
+23932970513,2026-12-18 00:00:00,2026-12-18 06:14:17,6,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
+23932972587,2026-12-18 00:00:00,2026-12-18 06:14:18,6,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
+23932974367,2026-12-18 00:00:00,2026-12-18 06:14:20,6,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
+23932976338,2026-12-18 00:00:00,2026-12-18 06:14:21,6,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
+23932978486,2026-12-18 00:00:00,2026-12-18 06:14:23,6,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
+23932980630,2026-12-18 00:00:00,2026-12-18 06:14:24,6,apache/spark,ulysses-you,PR review comment,Code review,created,61572.0,,,common/unsafe,common/unsafe/src/main/java/org/apache/spark/unsafe/types/UTF8String.java
+23932982685,2026-12-18 00:00:00,2026-12-18 06:14:25,6,apache/spark,ulysses-you,PR review comment,Code review,created,61572.0,,,common/unsafe,common/unsafe/src/test/java/org/apache/spark/unsafe/types/UTF8StringSuite.java
+23932980578,2026-12-18 00:00:00,2026-12-18 06:14:25,6,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
+23932982609,2026-12-18 00:00:00,2026-12-18 06:14:26,6,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
+23932984731,2026-12-18 00:00:00,2026-12-18 06:14:27,6,apache/spark,ulysses-you,PR review comment,Code review,created,61572.0,,,common/unsafe,common/unsafe/src/main/java/org/apache/spark/unsafe/types/UTF8String.java
+23932984630,2026-12-18 00:00:00,2026-12-18 06:14:28,6,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
+23932986928,2026-12-18 00:00:00,2026-12-18 06:14:29,6,apache/spark,ulysses-you,PR review comment,Code review,created,61572.0,,,common/unsafe,common/unsafe/src/main/java/org/apache/spark/unsafe/types/UTF8String.java
+23932986688,2026-12-18 00:00:00,2026-12-18 06:14:29,6,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
+23932988934,2026-12-18 00:00:00,2026-12-18 06:14:30,6,apache/spark,ulysses-you,PR review comment,Code review,created,61572.0,,,common/unsafe,common/unsafe/src/test/java/org/apache/spark/unsafe/array/ByteArrayMethodsSuite.java
+23932988710,2026-12-18 00:00:00,2026-12-18 06:14:31,6,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
+23932990814,2026-12-18 00:00:00,2026-12-18 06:14:33,6,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
+23932993058,2026-12-18 00:00:00,2026-12-18 06:14:34,6,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
+23932995124,2026-12-18 00:00:00,2026-12-18 06:14:35,6,apache/spark,ulysses-you,PR review comment,Code review,created,61572.0,,,common/unsafe,common/unsafe/src/main/java/org/apache/spark/unsafe/types/UTF8String.java
+23932995062,2026-12-18 00:00:00,2026-12-18 06:14:36,6,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
+23932996957,2026-12-18 00:00:00,2026-12-18 06:14:37,6,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
+23932999261,2026-12-18 00:00:00,2026-12-18 06:14:38,6,apache/spark,ulysses-you,PR review comment,Code review,created,61572.0,,,common/unsafe,common/unsafe/src/main/java/org/apache/spark/unsafe/types/UTF8String.java
+23932999191,2026-12-18 00:00:00,2026-12-18 06:14:39,6,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
+23933000947,2026-12-18 00:00:00,2026-12-18 06:14:40,6,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
+23933003127,2026-12-18 00:00:00,2026-12-18 06:14:41,6,apache/spark,ulysses-you,PR review comment,Code review,created,61572.0,,,common/unsafe,common/unsafe/src/test/java/org/apache/spark/unsafe/types/UTF8StringSuite.java
+23933003052,2026-12-18 00:00:00,2026-12-18 06:14:42,6,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
+23933025065,2026-12-18 00:00:00,2026-12-18 06:14:58,6,apache/spark,ulysses-you,Issue / PR comment,Discussion,created,61572.0,,,,
+23933192681,2026-12-18 00:00:00,2026-12-18 06:17:09,6,apache/spark,raviston,PR review comment,Code review,created,61040.0,,,sql/core,sql/core/src/main/scala/org/apache/spark/sql/execution/datasources/orc/OrcFilters.scala
+23933192683,2026-12-18 00:00:00,2026-12-18 06:17:10,6,apache/spark,raviston,PR review,Code review,created,61040.0,commented,,,
+23933196529,2026-12-18 00:00:00,2026-12-18 06:17:11,6,apache/spark,raviston,Issue / PR comment,Discussion,created,61040.0,,,,
+23933753532,2026-12-18 00:00:00,2026-12-18 06:24:28,6,apache/spark,cuiyanxiang,Issue / PR comment,Discussion,created,61631.0,,,,
+23934306916,2026-12-18 00:00:00,2026-12-18 06:31:33,6,apache/spark,yyanyy,PR review comment,Code review,created,60829.0,,,sql/core,sql/core/src/main/scala/org/apache/spark/sql/catalyst/analysis/EvalSubqueriesForTimeTravel.scala
+23934306716,2026-12-18 00:00:00,2026-12-18 06:31:34,6,apache/spark,yyanyy,PR review,Code review,created,60829.0,commented,,,
+23934750567,2026-12-18 00:00:00,2026-12-18 06:37:15,6,apache/spark,sarutak,PR review,Code review,created,61517.0,approved,,,
+23935488047,2026-12-18 00:00:00,2026-12-18 06:46:36,6,apache/spark,huaxingao,Issue / PR comment,Discussion,created,59137.0,,,,
+23935612432,2026-12-18 00:00:00,2026-12-18 06:48:12,6,apache/spark,huaxingao,Issue / PR comment,Discussion,created,59137.0,,,,
+23936561306,2026-12-18 00:00:00,2026-12-18 06:55:31,6,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61633.0,,AVRO,,
+23936187682,2026-12-18 00:00:00,2026-12-18 06:55:31,6,apache/spark,cloud-fan,Pull request,Pull requests,opened,61633.0,,,,
+23936561008,2026-12-18 00:00:00,2026-12-18 06:55:31,6,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61633.0,,AVRO,,
+23936408358,2026-12-18 00:00:00,2026-12-18 06:58:15,6,apache/spark,sarutak,PR review comment,Code review,created,61572.0,,,common/unsafe,common/unsafe/src/test/java/org/apache/spark/unsafe/types/UTF8StringSuite.java
+23936401271,2026-12-18 00:00:00,2026-12-18 06:58:15,6,apache/spark,sarutak,PR review comment,Code review,created,61572.0,,,common/unsafe,common/unsafe/src/test/java/org/apache/spark/unsafe/types/UTF8StringSuite.java
+23936401500,2026-12-18 00:00:00,2026-12-18 06:58:15,6,apache/spark,sarutak,PR review comment,Code review,created,61572.0,,,common/unsafe,common/unsafe/src/test/java/org/apache/spark/unsafe/types/UTF8StringSuite.java
+23936402320,2026-12-18 00:00:00,2026-12-18 06:58:17,6,apache/spark,sarutak,PR review,Code review,created,61572.0,approved,,,
+23936427168,2026-12-18 00:00:00,2026-12-18 06:58:34,6,apache/spark,pratham76,Issue / PR comment,Discussion,created,60965.0,,,,
+23938653880,2026-12-18 00:00:00,2026-12-18 07:25:56,7,apache/spark,selvaraj-mukesh,Star,Community interest,started,,,,,
+23940192444,2026-12-18 00:00:00,2026-12-18 07:44:33,7,apache/spark,pan3793,PR review,Code review,created,61571.0,commented,,,
+23940195510,2026-12-18 00:00:00,2026-12-18 07:44:35,7,apache/spark,pan3793,PR review comment,Code review,created,61571.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/internal/SQLConf.scala
+23940195386,2026-12-18 00:00:00,2026-12-18 07:44:35,7,apache/spark,pan3793,PR review,Code review,created,61571.0,commented,,,
+23940198516,2026-12-18 00:00:00,2026-12-18 07:44:37,7,apache/spark,pan3793,PR review,Code review,created,61571.0,commented,,,
+23940198693,2026-12-18 00:00:00,2026-12-18 07:44:37,7,apache/spark,pan3793,PR review comment,Code review,created,61571.0,,,sql/core,sql/core/src/main/scala/org/apache/spark/sql/execution/datasources/DataSource.scala
+23940201902,2026-12-18 00:00:00,2026-12-18 07:44:40,7,apache/spark,pan3793,PR review,Code review,created,61571.0,commented,,,
+23940206513,2026-12-18 00:00:00,2026-12-18 07:44:42,7,apache/spark,pan3793,PR review,Code review,created,61571.0,commented,,,
+23940210704,2026-12-18 00:00:00,2026-12-18 07:44:44,7,apache/spark,pan3793,Issue / PR comment,Discussion,created,61571.0,,,,
+23940514109,2026-12-18 00:00:00,2026-12-18 07:48:13,7,apache/spark,heartsavior,Issue / PR comment,Discussion,created,60705.0,,,,
+23940571408,2026-12-18 00:00:00,2026-12-18 07:48:13,7,apache/spark,heartsavior,Pull request,Pull requests,closed,60705.0,,,,
+23940622689,2026-12-18 00:00:00,2026-12-18 07:49:30,7,apache/spark,heartsavior,Issue / PR comment,Discussion,created,60705.0,,,,
+23940978967,2026-12-18 00:00:00,2026-12-18 07:53:38,7,apache/spark,shadowell,Issue / PR comment,Discussion,created,61474.0,,,,
+23940983467,2026-12-18 00:00:00,2026-12-18 07:53:42,7,apache/spark,shadowell,Issue / PR comment,Discussion,created,61475.0,,,,
+23940987791,2026-12-18 00:00:00,2026-12-18 07:53:45,7,apache/spark,shadowell,Issue / PR comment,Discussion,created,61476.0,,,,
+23941465909,2026-12-18 00:00:00,2026-12-18 07:59:16,7,apache/spark,heartsavior,Issue / PR comment,Discussion,created,61536.0,,,,
+23941618847,2026-12-18 00:00:00,2026-12-18 08:01:03,8,apache/spark,heartsavior,Issue / PR comment,Discussion,created,61536.0,,,,
+23941671799,2026-12-18 00:00:00,2026-12-18 08:01:03,8,apache/spark,heartsavior,Pull request,Pull requests,closed,61536.0,,,,
+23941751870,2026-12-18 00:00:00,2026-12-18 08:02:35,8,apache/spark,heartsavior,Issue / PR comment,Discussion,created,61536.0,,,,
+23942203274,2026-12-18 00:00:00,2026-12-18 08:07:33,8,apache/spark,pan3793,PR review,Code review,created,61474.0,approved,,,
+23942308973,2026-12-18 00:00:00,2026-12-18 08:08:39,8,apache/spark,heartsavior,Issue / PR comment,Discussion,created,61360.0,,,,
+23942826718,2026-12-18 00:00:00,2026-12-18 08:14:05,8,apache/spark,heartsavior,PR review comment,Code review,created,60657.0,,,sql/core,sql/core/src/main/scala/org/apache/spark/sql/execution/python/streaming/PythonStreamingSourceRunner.scala
+23942810998,2026-12-18 00:00:00,2026-12-18 08:14:06,8,apache/spark,heartsavior,PR review,Code review,created,60657.0,commented,,,
+23942812651,2026-12-18 00:00:00,2026-12-18 08:14:07,8,apache/spark,heartsavior,PR review,Code review,created,60657.0,commented,,,
+23942935067,2026-12-18 00:00:00,2026-12-18 08:15:27,8,apache/spark,pan3793,PR review,Code review,created,61218.0,commented,,,
+23942961427,2026-12-18 00:00:00,2026-12-18 08:15:42,8,apache/spark,cloud-fan,Issue / PR comment,Discussion,created,59523.0,,,,
+23943122778,2026-12-18 00:00:00,2026-12-18 08:17:25,8,apache/spark,pan3793,PR review comment,Code review,created,61218.0,,,core/src,core/src/main/scala/org/apache/spark/executor/TaskMetrics.scala
+23943121974,2026-12-18 00:00:00,2026-12-18 08:17:27,8,apache/spark,pan3793,PR review,Code review,created,61218.0,commented,,,
+23943177429,2026-12-18 00:00:00,2026-12-18 08:18:02,8,apache/spark,heartsavior,Issue / PR comment,Discussion,created,60669.0,,,,
+23943179921,2026-12-18 00:00:00,2026-12-18 08:18:04,8,apache/spark,heartsavior,Issue / PR comment,Discussion,created,61621.0,,,,
+23943184012,2026-12-18 00:00:00,2026-12-18 08:18:06,8,apache/spark,heartsavior,Issue / PR comment,Discussion,created,61591.0,,,,
+23943186482,2026-12-18 00:00:00,2026-12-18 08:18:08,8,apache/spark,heartsavior,Issue / PR comment,Discussion,created,61535.0,,,,
+23943189168,2026-12-18 00:00:00,2026-12-18 08:18:10,8,apache/spark,heartsavior,Issue / PR comment,Discussion,created,61442.0,,,,
+23943191789,2026-12-18 00:00:00,2026-12-18 08:18:12,8,apache/spark,heartsavior,Issue / PR comment,Discussion,created,61441.0,,,,
+23944051217,2026-12-18 00:00:00,2026-12-18 08:27:30,8,apache/spark,heartsavior,PR review comment,Code review,created,60669.0,,,docs/streaming,docs/streaming/ss-migration-guide.md
+23944046400,2026-12-18 00:00:00,2026-12-18 08:27:31,8,apache/spark,heartsavior,PR review,Code review,created,60669.0,commented,,,
+23944724492,2026-12-18 00:00:00,2026-12-18 08:34:58,8,apache/spark,heartsavior,Issue / PR comment,Discussion,created,61440.0,,,,
+23944717057,2026-12-18 00:00:00,2026-12-18 08:34:59,8,apache/spark,heartsavior,PR review,Code review,created,61440.0,commented,,,
+23945073856,2026-12-18 00:00:00,2026-12-18 08:38:46,8,apache/spark,heartsavior,PR review comment,Code review,created,60669.0,,,docs/streaming,docs/streaming/ss-migration-guide.md
+23945060744,2026-12-18 00:00:00,2026-12-18 08:38:48,8,apache/spark,heartsavior,PR review,Code review,created,60669.0,commented,,,
+23945947420,2026-12-18 00:00:00,2026-12-18 08:48:24,8,apache/spark,jprinet,Issue / PR comment,Discussion,created,59431.0,,,,
+23946246059,2026-12-18 00:00:00,2026-12-18 08:51:39,8,apache/spark,heartsavior,PR review comment,Code review,created,61440.0,,,sql/core,sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/join/StreamingSymmetricHashJoinExec.scala
+23946245828,2026-12-18 00:00:00,2026-12-18 08:51:40,8,apache/spark,heartsavior,PR review,Code review,created,61440.0,commented,,,
+23946249007,2026-12-18 00:00:00,2026-12-18 08:51:42,8,apache/spark,heartsavior,PR review,Code review,created,61440.0,commented,,,
+23947067653,2026-12-18 00:00:00,2026-12-18 09:00:27,9,apache/spark,dejankrak-db,Pull request,Pull requests,opened,61634.0,,,,
+23947072884,2026-12-18 00:00:00,2026-12-18 09:00:31,9,apache/spark,dejankrak-db,Pull request,Pull requests,opened,61635.0,,,,
+23947077382,2026-12-18 00:00:00,2026-12-18 09:00:34,9,apache/spark,dejankrak-db,Pull request,Pull requests,opened,61636.0,,,,
+23947109836,2026-12-18 00:00:00,2026-12-18 09:00:53,9,apache/spark,dejankrak-db,Pull request,Pull requests,opened,61637.0,,,,
+23947512962,2026-12-18 00:00:00,2026-12-18 09:00:53,9,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61637.0,,DOCS,,
+23947512639,2026-12-18 00:00:00,2026-12-18 09:00:53,9,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61637.0,,DOCS,,
+23947517664,2026-12-18 00:00:00,2026-12-18 09:00:56,9,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61638.0,,DOCS,,
+23947518180,2026-12-18 00:00:00,2026-12-18 09:00:56,9,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61638.0,,DOCS,,
+23947113903,2026-12-18 00:00:00,2026-12-18 09:00:56,9,apache/spark,dejankrak-db,Pull request,Pull requests,opened,61638.0,,,,
+23947119107,2026-12-18 00:00:00,2026-12-18 09:01:00,9,apache/spark,dejankrak-db,Pull request,Pull requests,opened,61639.0,,,,
+23947523052,2026-12-18 00:00:00,2026-12-18 09:01:00,9,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61639.0,,DOCS,,
+23947523386,2026-12-18 00:00:00,2026-12-18 09:01:00,9,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61639.0,,DOCS,,
+23947497204,2026-12-18 00:00:00,2026-12-18 09:01:08,9,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61633.0,,AVRO,,
+23947528510,2026-12-18 00:00:00,2026-12-18 09:01:20,9,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61640.0,,DOCS,,
+23947528852,2026-12-18 00:00:00,2026-12-18 09:01:20,9,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61640.0,,DOCS,,
+23947152670,2026-12-18 00:00:00,2026-12-18 09:01:20,9,apache/spark,dejankrak-db,Pull request,Pull requests,opened,61640.0,,,,
+23947534583,2026-12-18 00:00:00,2026-12-18 09:01:24,9,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61641.0,,DOCS,,
+23947534215,2026-12-18 00:00:00,2026-12-18 09:01:24,9,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61641.0,,DOCS,,
+23947157775,2026-12-18 00:00:00,2026-12-18 09:01:24,9,apache/spark,dejankrak-db,Pull request,Pull requests,opened,61641.0,,,,
+23947540606,2026-12-18 00:00:00,2026-12-18 09:01:27,9,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61642.0,,DOCS,,
+23947540260,2026-12-18 00:00:00,2026-12-18 09:01:27,9,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61642.0,,DOCS,,
+23947163223,2026-12-18 00:00:00,2026-12-18 09:01:27,9,apache/spark,dejankrak-db,Pull request,Pull requests,opened,61642.0,,,,
+23947388596,2026-12-18 00:00:00,2026-12-18 09:03:50,9,apache/spark,dejankrak-db,Issue / PR comment,Discussion,created,61634.0,,,,
+23947501442,2026-12-18 00:00:00,2026-12-18 09:03:51,9,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61634.0,,DOCS,,
+23947501099,2026-12-18 00:00:00,2026-12-18 09:03:51,9,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61634.0,,DOCS,,
+23947505348,2026-12-18 00:00:00,2026-12-18 09:03:56,9,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61635.0,,SQL,,
+23947397676,2026-12-18 00:00:00,2026-12-18 09:03:56,9,apache/spark,dejankrak-db,Issue / PR comment,Discussion,created,61635.0,,,,
+23947508855,2026-12-18 00:00:00,2026-12-18 09:04:01,9,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61636.0,,SQL,,
+23947406418,2026-12-18 00:00:00,2026-12-18 09:04:01,9,apache/spark,dejankrak-db,Issue / PR comment,Discussion,created,61636.0,,,,
+23949315904,2026-12-18 00:00:00,2026-12-18 09:15:02,9,apache/spark,github-actions[bot],Pull request,Pull requests,unlabeled,61218.0,,CORE,,
+23948647275,2026-12-18 00:00:00,2026-12-18 09:16:37,9,apache/spark,zhengruifeng,PR review,Code review,created,61474.0,approved,,,
+23948888292,2026-12-18 00:00:00,2026-12-18 09:16:51,9,apache/spark,zhengruifeng,Pull request,Pull requests,closed,61474.0,,,,
+23948963934,2026-12-18 00:00:00,2026-12-18 09:19:51,9,apache/spark,zhengruifeng,Issue / PR comment,Discussion,created,61474.0,,,,
+23949016341,2026-12-18 00:00:00,2026-12-18 09:20:25,9,apache/spark,zhengruifeng,PR review,Code review,created,61628.0,approved,,,
+23949900318,2026-12-18 00:00:00,2026-12-18 09:23:34,9,apache/spark,pan3793,Pull request,Pull requests,closed,61218.0,,,,
+23949795865,2026-12-18 00:00:00,2026-12-18 09:28:20,9,apache/spark,savicstefan,PR review comment,Code review,created,61613.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/types/PhysicalDataType.scala
+23949785813,2026-12-18 00:00:00,2026-12-18 09:28:21,9,apache/spark,savicstefan,PR review,Code review,created,61613.0,commented,,,
+23949798656,2026-12-18 00:00:00,2026-12-18 09:28:23,9,apache/spark,savicstefan,PR review comment,Code review,created,61613.0,,,common/variant,common/variant/src/test/scala/org/apache/spark/types/variant/VariantCompareSuite.scala
+23949790444,2026-12-18 00:00:00,2026-12-18 09:28:24,9,apache/spark,savicstefan,PR review,Code review,created,61613.0,commented,,,
+23949793036,2026-12-18 00:00:00,2026-12-18 09:28:25,9,apache/spark,savicstefan,PR review,Code review,created,61613.0,commented,,,
+30533382895,2026-12-18 00:00:00,2026-12-18 09:29:29,9,apache/spark,pan3793,Push,Code changes,,,,,,
+23949934897,2026-12-18 00:00:00,2026-12-18 09:29:52,9,apache/spark,pasindusuraweera,Star,Community interest,started,,,,,
+23949937693,2026-12-18 00:00:00,2026-12-18 09:29:53,9,apache/spark,pan3793,Issue / PR comment,Discussion,created,61218.0,,,,
+23950483169,2026-12-18 00:00:00,2026-12-18 09:35:29,9,apache/spark,heartsavior,PR review comment,Code review,created,61475.0,,,sql/core,sql/core/src/test/scala/org/apache/spark/sql/streaming/StreamTest.scala
+23950486115,2026-12-18 00:00:00,2026-12-18 09:35:32,9,apache/spark,heartsavior,PR review,Code review,created,61475.0,commented,,,
+23951018257,2026-12-18 00:00:00,2026-12-18 09:41:04,9,apache/spark,heartsavior,PR review,Code review,created,61476.0,commented,,,
+23951141291,2026-12-18 00:00:00,2026-12-18 09:42:21,9,apache/spark,peter-toth,PR review,Code review,created,61623.0,commented,,,
+23953219884,2026-12-18 00:00:00,2026-12-18 09:47:15,9,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61630.0,,DOCS,,
+23952503737,2026-12-18 00:00:00,2026-12-18 09:56:10,9,apache/spark,peter-toth,PR review,Code review,created,61623.0,approved,,,
+23952702024,2026-12-18 00:00:00,2026-12-18 09:58:10,9,apache/spark,bojana-db,PR review comment,Code review,created,61613.0,,,common/variant,common/variant/src/main/java/org/apache/spark/types/variant/Variant.java
+23952703705,2026-12-18 00:00:00,2026-12-18 09:58:12,9,apache/spark,bojana-db,PR review,Code review,created,61613.0,commented,,,
+23952787531,2026-12-18 00:00:00,2026-12-18 09:59:03,9,apache/spark,ulysses-you,Issue / PR comment,Discussion,created,61174.0,,,,
+23952806706,2026-12-18 00:00:00,2026-12-18 09:59:16,9,apache/spark,bojana-db,PR review comment,Code review,created,61613.0,,,common/variant,common/variant/src/main/java/org/apache/spark/types/variant/Variant.java
+23952807551,2026-12-18 00:00:00,2026-12-18 09:59:17,9,apache/spark,bojana-db,PR review,Code review,created,61613.0,commented,,,
+23953213319,2026-12-18 00:00:00,2026-12-18 10:03:25,10,apache/spark,ulysses-you,Issue / PR comment,Discussion,created,61572.0,,,,
+23953213762,2026-12-18 00:00:00,2026-12-18 10:03:27,10,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
+23953216367,2026-12-18 00:00:00,2026-12-18 10:03:28,10,apache/spark,ulysses-you,PR review comment,Code review,created,61572.0,,,common/unsafe,common/unsafe/src/test/java/org/apache/spark/unsafe/types/UTF8StringSuite.java
+23953216119,2026-12-18 00:00:00,2026-12-18 10:03:29,10,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
+23953219468,2026-12-18 00:00:00,2026-12-18 10:03:30,10,apache/spark,ulysses-you,PR review comment,Code review,created,61572.0,,,common/unsafe,common/unsafe/src/test/java/org/apache/spark/unsafe/types/UTF8StringSuite.java
+23953219241,2026-12-18 00:00:00,2026-12-18 10:03:30,10,apache/spark,ulysses-you,PR review,Code review,created,61572.0,commented,,,
+23953640359,2026-12-18 00:00:00,2026-12-18 10:07:41,10,apache/spark,anshulbaliga7,Issue / PR comment,Discussion,created,58167.0,,,,
+23953685816,2026-12-18 00:00:00,2026-12-18 10:08:08,10,apache/spark,cloud-fan,Issue / PR comment,Discussion,created,61597.0,,,,
+23954929642,2026-12-18 00:00:00,2026-12-18 10:20:48,10,apache/spark,peter-toth,PR review comment,Code review,created,61602.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/plans/logical/QueryPlanConstraints.scala
+23954932439,2026-12-18 00:00:00,2026-12-18 10:20:51,10,apache/spark,peter-toth,PR review,Code review,created,61602.0,commented,,,
+23954959827,2026-12-18 00:00:00,2026-12-18 10:21:10,10,apache/spark,peter-toth,PR review,Code review,updated,61602.0,commented,,,
+23956090015,2026-12-18 00:00:00,2026-12-18 10:32:50,10,apache/spark,bojana-db,PR review comment,Code review,created,61613.0,,,common/variant,common/variant/src/main/java/org/apache/spark/types/variant/Variant.java
+23956092669,2026-12-18 00:00:00,2026-12-18 10:32:52,10,apache/spark,bojana-db,PR review,Code review,created,61613.0,commented,,,
+23956485498,2026-12-18 00:00:00,2026-12-18 10:36:47,10,apache/spark,bojana-db,PR review comment,Code review,created,61613.0,,,common/variant,common/variant/src/main/java/org/apache/spark/types/variant/Variant.java
+23956466369,2026-12-18 00:00:00,2026-12-18 10:36:49,10,apache/spark,bojana-db,PR review,Code review,created,61613.0,commented,,,
+23957669242,2026-12-18 00:00:00,2026-12-18 10:49:09,10,apache/spark,bojana-db,PR review comment,Code review,created,61613.0,,,common/variant,common/variant/src/test/scala/org/apache/spark/types/variant/VariantCompareSuite.scala
+23958204729,2026-12-18 00:00:00,2026-12-18 10:49:24,10,apache/spark,github-actions[bot],Pull request,Pull requests,unlabeled,61633.0,,AVRO,,
+23957918529,2026-12-18 00:00:00,2026-12-18 10:51:47,10,apache/spark,bojana-db,PR review,Code review,created,61613.0,commented,,,
+23958974056,2026-12-18 00:00:00,2026-12-18 11:02:42,11,apache/spark,heartsavior,Issue / PR comment,Discussion,created,60668.0,,,,
+23958981692,2026-12-18 00:00:00,2026-12-18 11:02:51,11,apache/spark,tharun026,Pull request,Pull requests,opened,61643.0,,,,
+23960330598,2026-12-18 00:00:00,2026-12-18 11:02:51,11,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61643.0,,SQL,,
+23961202636,2026-12-18 00:00:00,2026-12-18 11:25:59,11,apache/spark,heartsavior,Issue / PR comment,Discussion,created,61476.0,,,,
+23961380702,2026-12-18 00:00:00,2026-12-18 11:27:55,11,apache/spark,heartsavior,PR review,Code review,created,60668.0,commented,,,
+23961385295,2026-12-18 00:00:00,2026-12-18 11:27:56,11,apache/spark,heartsavior,PR review comment,Code review,created,60668.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/UnsupportedOperationChecker.scala
+23961384869,2026-12-18 00:00:00,2026-12-18 11:27:57,11,apache/spark,heartsavior,PR review,Code review,created,60668.0,commented,,,
+23961387783,2026-12-18 00:00:00,2026-12-18 11:27:59,11,apache/spark,heartsavior,PR review,Code review,created,60668.0,commented,,,
+23961395279,2026-12-18 00:00:00,2026-12-18 11:28:01,11,apache/spark,heartsavior,PR review comment,Code review,created,60668.0,,,docs/streaming,docs/streaming/apis-on-dataframes-and-datasets.md
+23961392093,2026-12-18 00:00:00,2026-12-18 11:28:02,11,apache/spark,heartsavior,PR review,Code review,created,60668.0,commented,,,
+23961395160,2026-12-18 00:00:00,2026-12-18 11:28:04,11,apache/spark,heartsavior,PR review,Code review,created,60668.0,commented,,,
+23961398221,2026-12-18 00:00:00,2026-12-18 11:28:06,11,apache/spark,heartsavior,PR review,Code review,created,60668.0,commented,,,
+23961402253,2026-12-18 00:00:00,2026-12-18 11:28:07,11,apache/spark,heartsavior,PR review comment,Code review,created,60668.0,,,docs/streaming,docs/streaming/apis-on-dataframes-and-datasets.md
+23961401999,2026-12-18 00:00:00,2026-12-18 11:28:08,11,apache/spark,heartsavior,PR review,Code review,created,60668.0,commented,,,
+23961405711,2026-12-18 00:00:00,2026-12-18 11:28:11,11,apache/spark,heartsavior,PR review,Code review,created,60668.0,commented,,,
+23961409443,2026-12-18 00:00:00,2026-12-18 11:28:13,11,apache/spark,heartsavior,PR review,Code review,created,60668.0,commented,,,
+23961412703,2026-12-18 00:00:00,2026-12-18 11:28:14,11,apache/spark,heartsavior,PR review comment,Code review,created,60668.0,,,sql/catalyst,sql/catalyst/src/test/scala/org/apache/spark/sql/catalyst/analysis/StreamingJoinHelperSuite.scala
+23961412457,2026-12-18 00:00:00,2026-12-18 11:28:15,11,apache/spark,heartsavior,PR review,Code review,created,60668.0,commented,,,
+23961415743,2026-12-18 00:00:00,2026-12-18 11:28:17,11,apache/spark,heartsavior,PR review,Code review,created,60668.0,commented,,,
+23961419141,2026-12-18 00:00:00,2026-12-18 11:28:18,11,apache/spark,heartsavior,PR review comment,Code review,created,60668.0,,,sql/catalyst,sql/catalyst/src/main/scala/org/apache/spark/sql/internal/SQLConf.scala
+23961418885,2026-12-18 00:00:00,2026-12-18 11:28:19,11,apache/spark,heartsavior,PR review,Code review,created,60668.0,commented,,,
+23961494188,2026-12-18 00:00:00,2026-12-18 11:29:07,11,apache/spark,heartsavior,Issue / PR comment,Discussion,created,60668.0,,,,
+23964955455,2026-12-18 00:00:00,2026-12-18 12:05:46,12,apache/spark,dejankrak-db,Issue / PR comment,Discussion,created,61634.0,,,,
+23965500349,2026-12-18 00:00:00,2026-12-18 12:11:21,12,apache/spark,anshulbaliga7,Pull request,Pull requests,opened,61644.0,,,,
+23966322137,2026-12-18 00:00:00,2026-12-18 12:11:21,12,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61644.0,,PYTHON,,
+23966322415,2026-12-18 00:00:00,2026-12-18 12:11:21,12,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61644.0,,PYTHON,,
+23967027111,2026-12-18 00:00:00,2026-12-18 12:27:05,12,apache/spark,uros-b,PR review,Code review,created,61612.0,approved,,,
+23967078168,2026-12-18 00:00:00,2026-12-18 12:27:34,12,apache/spark,uros-b,Issue / PR comment,Discussion,created,61612.0,,,,
+23967314641,2026-12-18 00:00:00,2026-12-18 12:27:34,12,apache/spark,uros-b,Pull request,Pull requests,closed,61612.0,,,,
+23967316257,2026-12-18 00:00:00,2026-12-18 12:30:05,12,apache/spark,uros-b,Issue / PR comment,Discussion,created,61612.0,,,,
+23967396206,2026-12-18 00:00:00,2026-12-18 12:30:55,12,apache/spark,uros-b,Issue / PR comment,Discussion,created,60634.0,,,,
+23967530873,2026-12-18 00:00:00,2026-12-18 12:32:13,12,apache/spark,uros-b,Issue / PR comment,Discussion,created,61352.0,,,,
+23968635586,2026-12-18 00:00:00,2026-12-18 12:33:13,12,apache/spark,savicstefan,Pull request,Pull requests,closed,61611.0,,,,
+23967623317,2026-12-18 00:00:00,2026-12-18 12:33:16,12,apache/spark,uros-b,PR review,Code review,created,61611.0,commented,,,
+23967817334,2026-12-18 00:00:00,2026-12-18 12:35:14,12,apache/spark,uros-b,Issue / PR comment,Discussion,created,60634.0,,,,
+23969001774,2026-12-18 00:00:00,2026-12-18 12:47:12,12,apache/spark,cloud-fan,PR review comment,Code review,created,60829.0,,,sql/core,sql/core/src/main/scala/org/apache/spark/sql/catalyst/analysis/EvalSubqueriesForTimeTravel.scala
+23968986103,2026-12-18 00:00:00,2026-12-18 12:47:15,12,apache/spark,cloud-fan,PR review,Code review,created,60829.0,approved,,,
+23968991733,2026-12-18 00:00:00,2026-12-18 12:47:19,12,apache/spark,cloud-fan,PR review,Code review,created,60829.0,commented,,,
+23970320706,2026-12-18 00:00:00,2026-12-18 13:00:39,13,apache/spark,savicstefan,PR review,Code review,created,61613.0,commented,,,
+23970321047,2026-12-18 00:00:00,2026-12-18 13:00:39,13,apache/spark,savicstefan,PR review comment,Code review,created,61613.0,,,common/variant,common/variant/src/main/java/org/apache/spark/types/variant/Variant.java
+23970323549,2026-12-18 00:00:00,2026-12-18 13:00:40,13,apache/spark,savicstefan,PR review comment,Code review,created,61613.0,,,common/variant,common/variant/src/main/java/org/apache/spark/types/variant/Variant.java
+23970323459,2026-12-18 00:00:00,2026-12-18 13:00:41,13,apache/spark,savicstefan,PR review,Code review,created,61613.0,commented,,,
+23970326640,2026-12-18 00:00:00,2026-12-18 13:00:42,13,apache/spark,savicstefan,PR review comment,Code review,created,61613.0,,,common/variant,common/variant/src/test/scala/org/apache/spark/types/variant/VariantCompareSuite.scala
+23970326544,2026-12-18 00:00:00,2026-12-18 13:00:43,13,apache/spark,savicstefan,PR review,Code review,created,61613.0,commented,,,
+23972708067,2026-12-18 00:00:00,2026-12-18 13:01:21,13,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,59583.0,,SQL,,
+23970429856,2026-12-18 00:00:00,2026-12-18 13:01:40,13,apache/spark,savicstefan,PR review comment,Code review,created,61613.0,,,common/variant,common/variant/src/main/java/org/apache/spark/types/variant/Variant.java
+23970425626,2026-12-18 00:00:00,2026-12-18 13:01:42,13,apache/spark,savicstefan,PR review,Code review,created,61613.0,commented,,,
+23971854892,2026-12-18 00:00:00,2026-12-18 13:15:37,13,apache/spark,zhengruifeng,Pull request,Pull requests,reopened,58566.0,,,,
+23973179644,2026-12-18 00:00:00,2026-12-18 13:28:40,13,apache/spark,linhongliu-db,Issue / PR comment,Discussion,created,61511.0,,,,
+23973638430,2026-12-18 00:00:00,2026-12-18 13:33:17,13,apache/spark,heartsavior,PR review,Code review,created,61475.0,approved,,,
+23973662118,2026-12-18 00:00:00,2026-12-18 13:33:25,13,apache/spark,heartsavior,Issue / PR comment,Discussion,created,61475.0,,,,
+23973718985,2026-12-18 00:00:00,2026-12-18 13:33:25,13,apache/spark,heartsavior,Pull request,Pull requests,closed,61475.0,,,,
+23974230230,2026-12-18 00:00:00,2026-12-18 13:38:47,13,apache/spark,heartsavior,Issue / PR comment,Discussion,created,61475.0,,,,
+23974326153,2026-12-18 00:00:00,2026-12-18 13:39:39,13,apache/spark,charlychiu,Fork,Community interest,forked,,,,,
+23974373126,2026-12-18 00:00:00,2026-12-18 13:40:07,13,apache/spark,charlychiu,Pull request,Pull requests,opened,61645.0,,,,
+23974992653,2026-12-18 00:00:00,2026-12-18 13:40:08,13,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61645.0,,CORE,,
+23975744230,2026-12-18 00:00:00,2026-12-18 13:53:05,13,apache/spark,xumingming,Issue / PR comment,Discussion,created,61602.0,,,,
+23977856593,2026-12-18 00:00:00,2026-12-18 14:03:49,14,apache/spark,github-actions[bot],Pull request,Pull requests,labeled,61633.0,,AVRO,,
+23977498342,2026-12-18 00:00:00,2026-12-18 14:09:26,14,apache/spark,brikiachraf,Fork,Community interest,forked,,,,,
+23977497381,2026-12-18 00:00:00,2026-12-18 14:09:29,14,apache/spark,heartsavior,Issue / PR comment,Discussion,created,61475.0,,,,
+23977960437,2026-12-18 00:00:00,2026-12-18 14:13:40,14,apache/spark,shadowell,Issue / PR comment,Discussion,created,61475.0,,,,
+23978602960,2026-12-18 00:00:00,2026-12-18 14:19:32,14,apache/spark,savicstefan,Pull request,Pull requests,opened,61646.0,,,,
