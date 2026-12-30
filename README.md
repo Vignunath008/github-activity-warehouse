@@ -46,6 +46,7 @@ dashboard.py ──► dashboard.html  (KPIs, events by type/day, top actors, SC
 - **dbt (dbt-duckdb)** — staging, marts, snapshots, tests
 - **Apache Airflow 2.10.5** — orchestration (standalone, via Docker Compose)
 - **Docker Compose** — reproducible local Airflow
+- **Power BI** — star-schema report with DAX measures (`bi/`)
 
 ## How to run
 
@@ -175,6 +176,13 @@ Real screenshots from the 18 Dec 2026 run on my Mac.
 ### Dashboard — interactive: filter by event type (light theme, tooltip on hover)
 
 ![Dashboard filtered to Pull Request Review events in the light theme, with a hover tooltip](images/dashboard-interactive.png)
+
+### Power BI — KPI cards, top 10 contributors, event mix, activity by hour and code area
+
+Built on the star schema exported by `scripts/build_bi_dataset.py` (see `bi/README.md`).
+Card values were checked against the warehouse in DAX query view: 304 events, 36 contributors, 66 PRs/issues, 9% approval rate.
+
+![Power BI dashboard](images/powerbi-dashboard.png)
 
 ## Project structure
 

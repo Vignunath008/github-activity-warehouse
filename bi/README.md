@@ -80,5 +80,15 @@ If a number differs, check the relationships in step 3.
 
 ## 6. Finish
 
-Save as `bi/github_activity.pbix`, take a screenshot of the page, and add it
-to `images/powerbi-dashboard.png` and the main README.
+Save the report, take a screenshot of the page, and add it to
+`images/powerbi-dashboard.png` and the main README.
+
+## Result
+
+Built in the Power BI service (web), with the workbook linked from this branch.
+All nine measures were checked in DAX query view and match the table above.
+
+![Power BI dashboard](../images/powerbi-dashboard.png)
+
+Note: `PRs Touched` uses `DISTINCTCOUNTNOBLANK`. Plain `DISTINCTCOUNT` counts
+the blank value from events with no PR or issue and returns 67.

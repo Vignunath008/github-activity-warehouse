@@ -5,7 +5,7 @@ Total Events = COUNTROWS ( fact_events )
 
 Active Contributors = DISTINCTCOUNT ( fact_events[actor_login] )
 
-PRs Touched = DISTINCTCOUNT ( fact_events[pr_or_issue_number] )
+PRs Touched = DISTINCTCOUNTNOBLANK ( fact_events[pr_or_issue_number] )
 
 Reviews = CALCULATE ( [Total Events], fact_events[event_name] = "PR review" )
 
