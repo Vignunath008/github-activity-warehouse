@@ -1,0 +1,2 @@
+repo_name,total_events,distinct_actors,first_event_at,last_event_at
+apache/spark,304,36,2026-12-17 06:25:04,2026-12-18 14:19:32

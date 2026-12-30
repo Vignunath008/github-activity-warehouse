@@ -1,0 +1,20 @@
+// Power BI DAX measures for the GitHub Activity dashboard.
+// Create each one in Power BI: Modeling > New measure, paste one line at a time.
+
+Total Events = COUNTROWS ( fact_events )
+
+Active Contributors = DISTINCTCOUNT ( fact_events[actor_login] )
+
+PRs Touched = DISTINCTCOUNT ( fact_events[pr_or_issue_number] )
+
+Reviews = CALCULATE ( [Total Events], fact_events[event_name] = "PR review" )
+
+Approvals = CALCULATE ( [Total Events], fact_events[review_state] = "approved" )
+
+Approval Rate % = DIVIDE ( [Approvals], [Reviews] )
+
+Code Review Share % = DIVIDE ( CALCULATE ( [Total Events], fact_events[event_category] = "Code review" ), [Total Events] )
+
+Bot Events = CALCULATE ( [Total Events], dim_actors[actor_type] = "Bot" )
+
+Events per Contributor = DIVIDE ( [Total Events], [Active Contributors] )
